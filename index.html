@@ -3624,6 +3624,437 @@
       }
     }
 
+    /* ═══════ NUTRIAI VOICE CALL ASSISTANT ═══════ */
+    .voice-launcher {
+      position: fixed;
+      right: 30px;
+      bottom: 186px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #173c2e, #2d6a4f);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 40px rgba(12, 32, 25, .4);
+      z-index: 2106;
+      cursor: pointer;
+      transition: transform .25s var(--ease-spring), box-shadow .25s ease;
+    }
+
+    .voice-launcher:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 20px 48px rgba(12, 32, 25, .5)
+    }
+
+    .voice-launcher i {
+      font-size: 1.25rem
+    }
+
+    .voice-launcher::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1px solid rgba(116, 198, 157, .35);
+      animation: voiceCallPulse 2.8s ease-out infinite;
+      pointer-events: none
+    }
+
+    @keyframes voiceCallPulse {
+      0% {
+        transform: scale(.76);
+        opacity: .72
+      }
+
+      70% {
+        transform: scale(1.15);
+        opacity: 0
+      }
+
+      100% {
+        transform: scale(1.15);
+        opacity: 0
+      }
+    }
+
+    .voice-call-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2200;
+      background: transparent;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 0 30px 108px 0;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .28s ease, visibility .28s ease;
+    }
+
+    .voice-call-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: none
+    }
+
+    .voice-call-shell {
+      width: min(390px, calc(100vw - 24px));
+      height: 610px;
+      max-height: calc(100vh - 140px);
+      border-radius: 24px;
+      background: rgba(12, 39, 27, .96);
+      border: 1px solid rgba(149, 213, 178, .26);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 22px 55px rgba(12, 32, 25, .32);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      pointer-events: auto;
+    }
+
+    .voice-call-top {
+      padding: .85rem 1rem;
+      display: flex;
+      justify-content: center;
+      border-bottom: 1px solid rgba(149, 213, 178, .18)
+    }
+
+    .voice-call-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: .65rem;
+      color: #ecfff4;
+      background: rgba(149, 213, 178, .12);
+      border: 1px solid rgba(149, 213, 178, .4);
+      border-radius: 999px;
+      padding: .48rem .72rem;
+      font-size: .74rem;
+      font-weight: 600;
+      letter-spacing: .01em
+    }
+
+    .voice-call-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(255, 255, 255, .1);
+      border-radius: 999px;
+      padding: .3rem .55rem;
+      font-family: var(--font-display);
+      font-size: .74rem
+    }
+
+    .voice-call-body {
+      padding: .9rem;
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+      min-height: 0;
+      flex: 1
+    }
+
+    .voice-assistant-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .38rem;
+      text-align: center
+    }
+
+    .voice-avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f5fff8;
+      font-size: 1.35rem;
+      background: linear-gradient(135deg, rgba(82, 183, 136, .55), rgba(45, 106, 79, .85));
+      box-shadow: 0 0 0 7px rgba(149, 213, 178, .12), 0 16px 30px rgba(0, 0, 0, .25)
+    }
+
+    .voice-assistant-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: #f1fff6
+    }
+
+    .voice-assistant-status {
+      color: #b7e4c7;
+      font-size: .78rem;
+      min-height: 1.1rem
+    }
+
+    .voice-wave {
+      height: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: .24rem;
+      margin-top: .08rem
+    }
+
+    .voice-wave-bar {
+      width: 5px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #95d5b2, #52b788);
+      opacity: .55;
+      transform-origin: bottom center;
+    }
+
+    .voice-mode-speaking .voice-wave-bar {
+      animation: voiceBarSpeak 1s ease-in-out infinite
+    }
+
+    .voice-mode-listening .voice-wave-bar {
+      animation: voiceBarListen 1.2s ease-in-out infinite
+    }
+
+    .voice-wave-bar:nth-child(2) {
+      animation-delay: .08s
+    }
+
+    .voice-wave-bar:nth-child(3) {
+      animation-delay: .16s
+    }
+
+    .voice-wave-bar:nth-child(4) {
+      animation-delay: .24s
+    }
+
+    .voice-wave-bar:nth-child(5) {
+      animation-delay: .32s
+    }
+
+    .voice-wave-bar:nth-child(6) {
+      animation-delay: .4s
+    }
+
+    .voice-wave-bar:nth-child(7) {
+      animation-delay: .48s
+    }
+
+    @keyframes voiceBarSpeak {
+
+      0%,
+      100% {
+        transform: scaleY(.45);
+        opacity: .55
+      }
+
+      50% {
+        transform: scaleY(1.95);
+        opacity: 1
+      }
+    }
+
+    @keyframes voiceBarListen {
+
+      0%,
+      100% {
+        transform: scaleY(.7);
+        opacity: .45
+      }
+
+      50% {
+        transform: scaleY(1.2);
+        opacity: .78
+      }
+    }
+
+    .voice-subtitles {
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(149, 213, 178, .2);
+      border-radius: 16px;
+      padding: .7rem;
+      min-height: 0;
+      max-height: none;
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column
+    }
+
+    .voice-subtitles h4 {
+      color: #dcf8e7;
+      font-size: .74rem;
+      margin-bottom: .45rem;
+      text-transform: uppercase;
+      letter-spacing: .06em
+    }
+
+    .voice-transcript-log {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      padding-right: .15rem
+    }
+
+    .voice-transcript-item {
+      padding: .58rem .7rem;
+      border-radius: 12px;
+      line-height: 1.45;
+      font-size: .8rem;
+      color: #ecfff4;
+      border: 1px solid transparent
+    }
+
+    .voice-transcript-item.user {
+      align-self: flex-end;
+      background: rgba(82, 183, 136, .24);
+      border-color: rgba(149, 213, 178, .38)
+    }
+
+    .voice-transcript-item.bot {
+      align-self: flex-start;
+      background: rgba(244, 162, 97, .16);
+      border-color: rgba(246, 189, 96, .35)
+    }
+
+    .voice-transcript-item em {
+      display: block;
+      font-style: normal;
+      opacity: .78;
+      font-size: .72rem;
+      margin-bottom: .18rem
+    }
+
+    .voice-suggestions {
+      display: flex;
+      gap: .55rem;
+      overflow-x: auto;
+      padding-bottom: .1rem
+    }
+
+    .voice-chip {
+      flex: 0 0 auto;
+      background: rgba(149, 213, 178, .14);
+      color: #e8fff2;
+      border: 1px solid rgba(149, 213, 178, .35);
+      border-radius: 999px;
+      padding: .38rem .72rem;
+      font-size: .74rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background .2s, transform .2s
+    }
+
+    .voice-chip:hover {
+      background: rgba(149, 213, 178, .28);
+      transform: translateY(-1px)
+    }
+
+    .voice-fallback {
+      display: flex;
+      gap: .55rem
+    }
+
+    .voice-fallback input {
+      flex: 1;
+      height: 42px;
+      border: 1px solid rgba(149, 213, 178, .35);
+      border-radius: 999px;
+      padding: 0 .95rem;
+      background: rgba(255, 255, 255, .12);
+      color: #f5fff8;
+      font: inherit
+    }
+
+    .voice-fallback input::placeholder {
+      color: rgba(241, 255, 246, .68)
+    }
+
+    .voice-fallback input:focus {
+      outline: none;
+      border-color: rgba(149, 213, 178, .75);
+      box-shadow: 0 0 0 4px rgba(149, 213, 178, .14)
+    }
+
+    .voice-fallback button {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #52b788;
+      color: #fff;
+      flex-shrink: 0
+    }
+
+    .voice-note {
+      font-size: .7rem;
+      color: #b7e4c7
+    }
+
+    .voice-controls {
+      display: flex;
+      justify-content: center;
+      gap: .7rem;
+      margin-top: 0
+    }
+
+    .voice-control-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f4fff9;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(149, 213, 178, .34);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .24);
+      transition: transform .2s ease, background .2s ease
+    }
+
+    .voice-control-btn:hover {
+      transform: translateY(-2px)
+    }
+
+    .voice-control-btn.active {
+      background: rgba(82, 183, 136, .34)
+    }
+
+    .voice-control-btn.muted,
+    .voice-control-btn.text-only {
+      background: rgba(255, 255, 255, .07);
+      border-color: rgba(255, 255, 255, .2);
+      color: rgba(233, 255, 243, .76)
+    }
+
+    .voice-control-btn.end {
+      background: linear-gradient(135deg, #ef476f, #d6284e);
+      border-color: rgba(255, 255, 255, .22)
+    }
+
+    .voice-sr-warning {
+      display: none;
+      font-size: .8rem;
+      color: #ffcfbf;
+      background: rgba(198, 69, 54, .18);
+      border: 1px solid rgba(231, 111, 81, .45);
+      border-radius: 12px;
+      padding: .55rem .7rem
+    }
+
+    .voice-sr-warning.show {
+      display: block
+    }
+
+    body.voice-call-open {
+      overflow: hidden
+    }
+
     .mobile-nav {
       display: none;
       position: fixed;
@@ -3976,20 +4407,67 @@
         gap: 1rem
       }
 
-        .chatbot-launcher {
-          right: 14px;
-          bottom: 14px;
-          width: 58px;
-          height: 58px
-        }
+      .chatbot-launcher {
+        right: 14px;
+        bottom: 14px;
+        width: 58px;
+        height: 58px
+      }
 
-        .chatbot-panel {
-          right: 12px;
-          left: 12px;
-          width: auto;
-          height: 68vh;
-          bottom: 86px
-        }
+      .chatbot-panel {
+        right: 12px;
+        left: 12px;
+        width: auto;
+        height: 68vh;
+        bottom: 86px
+      }
+
+      .voice-launcher {
+        right: 14px;
+        bottom: 92px;
+        width: 58px;
+        height: 58px
+      }
+
+      .voice-call-overlay {
+        align-items: flex-end;
+        justify-content: center;
+        padding: 0 12px 86px
+      }
+
+      .voice-call-shell {
+        width: 100%;
+        height: min(610px, calc(100vh - 112px));
+        max-height: calc(100vh - 112px);
+        border-radius: 18px
+      }
+
+      .voice-call-pill {
+        width: 100%;
+        justify-content: space-between;
+        font-size: .76rem
+      }
+
+      .voice-avatar {
+        width: 58px;
+        height: 58px;
+        font-size: 1.2rem
+      }
+
+      .voice-subtitles {
+        min-height: 0;
+        max-height: none
+      }
+
+      .voice-controls {
+        gap: .75rem
+      }
+
+      .voice-control-btn {
+        width: 46px;
+        height: 46px;
+        font-size: .95rem
+      }
     }
   </style>
 </head>
@@ -5048,6 +5526,13 @@
               <p>1800-1256-7838 (toll-free)</p>
             </div>
           </div>
+          <div class="contact-channel channel-chat" onclick="openVoiceAssistant()">
+            <div class="contact-channel-icon"><i class="fas fa-phone-volume"></i></div>
+            <div class="contact-channel-text">
+              <h4>Talk to AI</h4>
+              <p>Ask general questions or get help with NutriBox</p>
+            </div>
+          </div>
         </div>
         <div class="faq-section reveal-right d2">
           <h3>Frequently Asked Questions</h3>
@@ -5155,38 +5640,102 @@
       <div class="chatbot-brand">
         <div class="chatbot-avatar"><i class="fas fa-robot"></i></div>
         <div>
-          <h3>NutriAI Assistant</h3>
-          <p>AI-generated answers about NutriBox</p>
+          <h3>AI Assistant</h3>
+          <p>AI-generated answers for any question</p>
         </div>
       </div>
       <button class="chatbot-close" id="chatbot-close" aria-label="Close chat"><i class="fas fa-times"></i></button>
     </div>
     <div class="chatbot-body">
-      <div class="chatbot-hint">Ask me about boxes, farmers, donations, delivery, subscriptions, or impact.</div>
+      <div class="chatbot-hint">Ask anything. I can help with general questions, nutrition, study topics, or NutriBox.</div>
       <div class="chatbot-messages" id="chatbot-messages"></div>
       <div class="chatbot-suggestions">
-        <button class="chatbot-suggestion" data-chat-suggest="What is NutriBox?">What is NutriBox?</button>
-        <button class="chatbot-suggestion" data-chat-suggest="How do subscriptions work?">Subscriptions</button>
-        <button class="chatbot-suggestion" data-chat-suggest="Where do you deliver?">Delivery</button>
-        <button class="chatbot-suggestion" data-chat-suggest="How are donations used?">Donations</button>
+        <button class="chatbot-suggestion" data-chat-suggest="Is eating paneer chilli every day healthy?">Nutrition</button>
+        <button class="chatbot-suggestion" data-chat-suggest="Explain photosynthesis simply">Study help</button>
+        <button class="chatbot-suggestion" data-chat-suggest="Give me 3 business ideas">Ideas</button>
+        <button class="chatbot-suggestion" data-chat-suggest="What is NutriBox?">NutriBox</button>
       </div>
     </div>
     <div class="chatbot-footer">
       <div class="chatbot-input-row">
-        <input class="chatbot-input" id="chatbot-input" type="text" placeholder="Ask NutriAI a question..."
+        <input class="chatbot-input" id="chatbot-input" type="text" placeholder="Ask anything..."
           aria-label="Chat input">
         <button class="chatbot-send" id="chatbot-send" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
       </div>
     </div>
   </div>
-  <div class="chatbot-launcher" id="chatbot-launcher" role="button" tabindex="0" aria-label="Open NutriAI chat">
+  <div class="chatbot-launcher" id="chatbot-launcher" role="button" tabindex="0" aria-label="Open AI chat">
     <i class="fas fa-comments"></i>
+  </div>
+
+  <div class="voice-launcher" id="voice-launcher" role="button" tabindex="0" aria-label="Open AI voice call">
+    <i class="fas fa-phone-volume"></i>
+  </div>
+
+  <div class="voice-call-overlay" id="voice-call-overlay" aria-hidden="true">
+    <div class="voice-call-shell voice-mode-idle" id="voice-call-shell">
+      <div class="voice-call-top">
+        <div class="voice-call-pill">
+          <span><i class="fas fa-robot"></i> General AI Voice Assistant</span>
+          <span class="voice-call-timer"><i class="fas fa-circle" style="font-size:.5rem;color:#95d5b2"></i><span
+              id="voice-call-timer">00:00</span></span>
+        </div>
+      </div>
+      <div class="voice-call-body">
+        <div class="voice-assistant-center">
+          <div class="voice-avatar"><i class="fas fa-seedling"></i></div>
+          <div class="voice-assistant-name">AI Assistant</div>
+          <div class="voice-assistant-status" id="voice-status-label">Tap Speak to start talking</div>
+          <div class="voice-wave" id="voice-wave">
+            <span class="voice-wave-bar"></span>
+            <span class="voice-wave-bar"></span>
+            <span class="voice-wave-bar"></span>
+            <span class="voice-wave-bar"></span>
+            <span class="voice-wave-bar"></span>
+            <span class="voice-wave-bar"></span>
+            <span class="voice-wave-bar"></span>
+          </div>
+        </div>
+
+        <div class="voice-subtitles">
+          <h4>Real-Time Voice Call Subtitles</h4>
+          <div class="voice-transcript-log" id="voice-transcript-log"></div>
+        </div>
+
+        <div class="voice-suggestions" id="voice-suggestions">
+          <button class="voice-chip" data-voice-question="Is eating paneer chilli every day healthy?">Nutrition</button>
+          <button class="voice-chip" data-voice-question="Explain photosynthesis simply">Study help</button>
+          <button class="voice-chip" data-voice-question="Give me 3 business ideas">Ideas</button>
+          <button class="voice-chip" data-voice-question="What is NutriBox?">NutriBox</button>
+          <button class="voice-chip" data-voice-question="Tell me about SDG 2">SDG 2</button>
+        </div>
+
+        <div class="voice-fallback">
+          <input id="voice-text-input" type="text" placeholder="Type a question if you prefer text input..."
+            aria-label="Type a question for AI">
+          <button id="voice-text-send" aria-label="Send text question"><i class="fas fa-paper-plane"></i></button>
+        </div>
+        <div class="voice-sr-warning" id="voice-sr-warning">Your browser does not fully support speech recognition.
+          Voice capture is disabled, but text questions and AI replies still work.</div>
+        <div class="voice-note">Speaker can be switched off to keep answers text-only in subtitles.</div>
+
+        <div class="voice-controls">
+          <button class="voice-control-btn" id="voice-mic-btn" aria-label="Toggle microphone listening"><i
+              class="fas fa-microphone"></i></button>
+          <button class="voice-control-btn end" id="voice-end-btn" aria-label="End AI call"><i
+              class="fas fa-phone-slash"></i></button>
+          <button class="voice-control-btn active" id="voice-speaker-btn" aria-label="Toggle speaker output"><i
+              class="fas fa-volume-high"></i></button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════
      THREE.JS (CDN) + ALL JAVASCRIPT
      ═══════════════════════════════════════════════════════════ -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="config.js"></script>
   <script>
     document.body.classList.add('page-opening');
 
@@ -5414,69 +5963,6 @@
     const chatbotInput = document.getElementById('chatbot-input');
     const chatbotSend = document.getElementById('chatbot-send');
 
-    const chatbotKnowledge = [
-      {
-        keywords: ['what is nutribox', 'about nutribox', 'who are you', 'what do you do'],
-        replies: [
-          'NutriBox is an affordable nutrition platform that connects families with curated food boxes, local farmers, and community impact.',
-          'We built NutriBox to make healthy food easier to access, while keeping the supply chain direct, transparent, and farmer-friendly.'
-        ]
-      },
-      {
-        keywords: ['nutrition boxes', 'box price', 'boxes', 'products', 'family box', 'student box', 'kids box', 'senior box'],
-        replies: [
-          'Our main boxes are Basic Family Box, Student Box, Kids Nutrition Box, and Senior Citizen Box. Each one is designed for a different need and budget.',
-          'You can explore nutrition boxes starting from student-friendly pricing up to family-focused bundles, all curated for everyday nourishment.'
-        ]
-      },
-      {
-        keywords: ['farmers', 'farmer marketplace', 'local farmers', 'sourcing', 'verified'],
-        replies: [
-          'The Farmer Marketplace lets NutriBox buy directly from verified local farmers, helping them get fair prices and faster payments.',
-          'We keep the chain short: local farmers supply the produce, NutriBox handles logistics, and families get fresh food at better value.'
-        ]
-      },
-      {
-        keywords: ['delivery', 'deliver', 'shipping', 'area covered', 'pincode'],
-        replies: [
-          'NutriBox currently delivers across 12 major Indian cities and is expanding quickly. You can use your pincode during checkout to check availability.',
-          'Delivery is designed to stay fast and fresh, with city coverage growing as the network of farmers and logistics partners expands.'
-        ]
-      },
-      {
-        keywords: ['subscriptions', 'subscription', 'cancel', 'weekly', 'monthly'],
-        replies: [
-          'Subscriptions are flexible. You can choose weekly, bi-weekly, or monthly delivery, and you can pause or cancel without fees.',
-          'NutriBox subscriptions are built to fit real routines, so you can switch plans, skip deliveries, or stop anytime from your dashboard.'
-        ]
-      },
-      {
-        keywords: ['donation', 'donate', 'tax', '80g', 'gift a box'],
-        replies: [
-          'Donations sponsor NutriBoxes for verified families in need. The impact is direct, and donations are tax-deductible under Section 80G.',
-          'When you donate, the funds go toward purchasing and delivering nutrition boxes through local community partners for families who need them most.'
-        ]
-      },
-      {
-        keywords: ['impact', 'sdg', 'zero hunger', 'stats', 'families served', 'farmers supported'],
-        replies: [
-          'NutriBox is aligned with UN SDG 2: Zero Hunger, with impact built around families served, meals delivered, farmers supported, and food waste reduced.',
-          'The project measures success through real-world outcomes: more families fed, more farmers paid fairly, and less food wasted.'
-        ]
-      },
-      {
-        keywords: ['quality', 'freshness', 'ingredients', 'natural'],
-        replies: [
-          'Freshness comes from direct sourcing and curated packaging. The boxes are built around natural ingredients and fast delivery from local supply networks.',
-          'NutriBox focuses on simple, wholesome ingredients and a short farm-to-table path so the food stays fresher when it reaches families.'
-        ]
-      }
-    ];
-
-    function randomItem(items) {
-      return items[Math.floor(Math.random() * items.length)];
-    }
-
     function normalizeChatText(text) {
       return text.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
     }
@@ -5503,43 +5989,45 @@
       if (typing) typing.remove();
     }
 
-    function buildChatReply(userText) {
+    function buildOfflineReply(userText, errorType = 'missing-key', detail = '') {
       const normalized = normalizeChatText(userText);
-      const topic = chatbotKnowledge.find(entry => entry.keywords.some(keyword => normalized.includes(keyword)));
-      const opener = randomItem([
-        'Absolutely.',
-        'Here is the short version.',
-        'Yes - here is what NutriBox does.',
-        'I can help with that.'
-      ]);
-      const closer = randomItem([
-        'If you want, I can also explain the farmer side, donations, or delivery in more detail.',
-        'Ask me another project question anytime.',
-        'I can also break this down by boxes, impact, or support options.',
-        'If you have a follow-up, just type it here.'
-      ]);
-
-      if (topic) {
-        return opener + ' ' + randomItem(topic.replies) + ' ' + closer;
+      if (normalized.includes('paneer') && (normalized.includes('chilli') || normalized.includes('chili')) && (normalized.includes('everyday') || normalized.includes('every day') || normalized.includes('daily'))) {
+        return 'No, eating paneer chilli every day is generally not a good habit. Paneer has protein, but paneer chilli is usually high in oil, salt, and sauces, so keep it occasional and eat simpler paneer, dal, vegetables, fruits, and whole grains most days.';
       }
 
       if (normalized.includes('hello') || normalized.includes('hi') || normalized.includes('hey')) {
-        return 'Hi. I am NutriAI, and I can answer questions about NutriBox, farmers, subscriptions, donations, delivery, and impact.';
+        return 'Hi. I can answer any question once the Gemini API key is added in config.js.';
       }
 
-      return 'I am tuned for NutriBox project questions. Try asking about nutrition boxes, the farmer marketplace, delivery coverage, donations, subscriptions, or impact.';
+      if (errorType === 'invalid-key') {
+        return 'The Gemini API key looks incomplete. Add the full key from Google AI Studio in config.js, then I can answer general questions.';
+      }
+
+      if (errorType === 'permission-denied' || errorType === 'auth-failed') {
+        return 'Gemini rejected this API key. Check the key permissions or HTTP referrer restrictions in Google AI Studio, then try again.';
+      }
+
+      if (errorType === 'network-error') {
+        return 'I could not reach Gemini from this browser. Check your internet connection, then try again.';
+      }
+
+      if (detail) {
+        return `Live AI is not available right now: ${detail}`;
+      }
+
+      return 'Live AI is not connected yet. Add your Gemini API key in config.js, refresh the page, and I will answer questions on any topic.';
     }
 
-    function sendChatMessage(messageText) {
-      const text = (messageText ?? chatbotInput.value).trim();
+    async function sendChatMessage(messageText) {
+      const rawText = typeof messageText === 'string' ? messageText : chatbotInput.value;
+      const text = rawText.trim();
       if (!text) return;
       addChatMessage(text, 'user');
       chatbotInput.value = '';
       showTypingIndicator();
-      setTimeout(() => {
-        hideTypingIndicator();
-        addChatMessage(buildChatReply(text), 'bot');
-      }, 650);
+      const aiResult = await fetchAIAnswer(text);
+      hideTypingIndicator();
+      addChatMessage(aiResult.text || buildOfflineReply(text, aiResult.error, aiResult.detail), 'bot');
     }
 
     function openChatbot() {
@@ -5571,7 +6059,562 @@
       });
     });
 
-    addChatMessage('Hello, I am NutriAI. Ask me anything about NutriBox and I will answer in a project-aware way.', 'bot');
+    addChatMessage('Hello, I am your AI assistant. Ask me anything.', 'bot');
+
+    /* ═══════ NUTRIAI VOICE CALL ASSISTANT ═══════ */
+    const voiceLauncher = document.getElementById('voice-launcher');
+    const voiceCallOverlay = document.getElementById('voice-call-overlay');
+    const voiceCallShell = document.getElementById('voice-call-shell');
+    const voiceTimerEl = document.getElementById('voice-call-timer');
+    const voiceStatusLabel = document.getElementById('voice-status-label');
+    const voiceTranscriptLog = document.getElementById('voice-transcript-log');
+    const voiceMicBtn = document.getElementById('voice-mic-btn');
+    const voiceEndBtn = document.getElementById('voice-end-btn');
+    const voiceSpeakerBtn = document.getElementById('voice-speaker-btn');
+    const voiceMicIcon = voiceMicBtn.querySelector('i');
+    const voiceTextInput = document.getElementById('voice-text-input');
+    const voiceTextSend = document.getElementById('voice-text-send');
+    const voiceSuggestions = document.getElementById('voice-suggestions');
+    const voiceSrWarning = document.getElementById('voice-sr-warning');
+
+    const SpeechRecognitionImpl = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const speechRecognitionSupported = !!SpeechRecognitionImpl;
+    const speechSynthesisSupported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    const voiceSecureContextSupported = window.isSecureContext || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+
+    const voiceState = {
+      callActive: false,
+      micEnabled: false,
+      listening: false,
+      speaking: false,
+      speakerEnabled: true,
+      timerSeconds: 0,
+      timerIntervalId: null,
+      recognition: null,
+      micRetryTimerId: null,
+      micRetryCount: 0
+    };
+
+    const voiceGreeting = 'Hello! I am your AI assistant. Ask me anything.';
+
+    const generalAiSystemInstruction = [
+      'You are a helpful general-purpose AI assistant embedded in a website demo.',
+      'Answer the user directly whether the question is about NutriBox or any other topic.',
+      'Start with the direct answer first, then briefly explain.',
+      'Keep answers concise and conversational by default: 2 to 4 complete sentences.',
+      'Do not use markdown headings or bullet formatting unless the user asks for a list.',
+      'For nutrition or health questions, clearly say whether the habit is generally good or not, give practical educational guidance, and avoid diagnosis.',
+      'Do not provide medical diagnosis. For medical conditions, advise consulting a qualified professional.',
+      'For legal, financial, or medical decisions, give general information and encourage professional advice.',
+      'If the user asks about NutriBox, you may use these website facts:',
+      '- Mission: Making nutritious food affordable while supporting local farmers and reducing hunger.',
+      '- SDG alignment: UN SDG 2 Zero Hunger.',
+      '- Box prices: Basic Family Box ₹499, Student Box ₹299, Kids Nutrition Box ₹399, Senior Citizen Box ₹449.',
+      '- Delivery: currently across 12 major Indian cities, with pincode check at checkout.',
+      '- Farmer model: 500+ verified local farmers, direct sourcing, fair pricing.',
+      '- Impact highlights shown on site: 10,000+ families served, 50,000+ meals delivered, 500+ farmers supported, 2,500 kg food waste reduced.',
+      '- Donations: supports verified low-income families through local NGO/community partners; tax-deductible under Section 80G.',
+      '- Subscriptions: weekly, bi-weekly, monthly; flexible pause, skip, switch, or cancel.',
+      'If a user asks for exact real-time data not listed, say it may vary.'
+    ].join('\n');
+
+    function formatVoiceTimer(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+      const secs = (totalSeconds % 60).toString().padStart(2, '0');
+      return `${mins}:${secs}`;
+    }
+
+    function setVoiceMode(mode, labelText) {
+      voiceCallShell.classList.remove('voice-mode-idle', 'voice-mode-listening', 'voice-mode-speaking');
+      voiceCallShell.classList.add(mode);
+      voiceStatusLabel.textContent = labelText;
+    }
+
+    function appendVoiceTranscript(role, text) {
+      const item = document.createElement('div');
+      item.className = `voice-transcript-item ${role}`;
+      const label = document.createElement('em');
+      label.textContent = role === 'user' ? 'You' : 'AI';
+      item.appendChild(label);
+      item.appendChild(document.createTextNode(text));
+      voiceTranscriptLog.appendChild(item);
+      voiceTranscriptLog.scrollTop = voiceTranscriptLog.scrollHeight;
+    }
+
+    function resetVoiceCallSession() {
+      voiceTranscriptLog.innerHTML = '';
+      appendVoiceTranscript('bot', voiceGreeting);
+      voiceState.timerSeconds = 0;
+      voiceTimerEl.textContent = '00:00';
+      voiceTextInput.value = '';
+      if (voiceState.timerIntervalId) clearInterval(voiceState.timerIntervalId);
+      voiceState.timerIntervalId = setInterval(() => {
+        voiceState.timerSeconds += 1;
+        voiceTimerEl.textContent = formatVoiceTimer(voiceState.timerSeconds);
+      }, 1000);
+    }
+
+    function stopVoiceTimer() {
+      if (voiceState.timerIntervalId) {
+        clearInterval(voiceState.timerIntervalId);
+        voiceState.timerIntervalId = null;
+      }
+    }
+
+    function stopListening() {
+      if (voiceState.micRetryTimerId) {
+        clearTimeout(voiceState.micRetryTimerId);
+        voiceState.micRetryTimerId = null;
+      }
+      if (voiceState.recognition && voiceState.listening) {
+        voiceState.recognition.stop();
+      }
+      voiceState.listening = false;
+    }
+
+    function scheduleListeningRestart(delayMs = 850, statusText = 'Reconnecting microphone...') {
+      if (!voiceState.callActive || !voiceState.micEnabled || voiceState.speaking) return;
+      if (voiceState.micRetryTimerId) clearTimeout(voiceState.micRetryTimerId);
+      setVoiceMode('voice-mode-idle', statusText);
+      voiceState.micRetryTimerId = setTimeout(() => {
+        voiceState.micRetryTimerId = null;
+        if (voiceState.callActive && voiceState.micEnabled && !voiceState.speaking && !voiceState.listening) {
+          startListening();
+        }
+      }, delayMs);
+    }
+
+    function startListening() {
+      if (!speechRecognitionSupported || !voiceState.callActive || !voiceState.micEnabled || voiceState.speaking) {
+        return;
+      }
+      if (voiceState.listening) return;
+      if (voiceState.micRetryTimerId) {
+        clearTimeout(voiceState.micRetryTimerId);
+        voiceState.micRetryTimerId = null;
+      }
+      try {
+        voiceState.recognition.start();
+      } catch (error) {
+        const retryDelay = Math.min(2000, 500 + (voiceState.micRetryCount * 300));
+        voiceState.micRetryCount += 1;
+        scheduleListeningRestart(retryDelay, 'Reconnecting microphone...');
+      }
+    }
+
+    function setMicButtonState() {
+      if (voiceState.micEnabled) {
+        voiceMicBtn.classList.add('active');
+        voiceMicBtn.classList.remove('muted');
+        voiceMicIcon.className = 'fas fa-microphone';
+      } else {
+        voiceMicBtn.classList.remove('active');
+        voiceMicBtn.classList.add('muted');
+        voiceMicIcon.className = 'fas fa-microphone-slash';
+      }
+    }
+
+    function setSpeakerButtonState() {
+      if (voiceState.speakerEnabled) {
+        voiceSpeakerBtn.classList.add('active');
+        voiceSpeakerBtn.classList.remove('text-only');
+      } else {
+        voiceSpeakerBtn.classList.remove('active');
+        voiceSpeakerBtn.classList.add('text-only');
+      }
+    }
+
+    function setVoiceWarning(message) {
+      if (!message) {
+        voiceSrWarning.classList.remove('show');
+        voiceSrWarning.textContent = '';
+        return;
+      }
+      voiceSrWarning.textContent = message;
+      voiceSrWarning.classList.add('show');
+    }
+
+    async function fetchAIAnswer(userQuestion) {
+      const apiKey = (window.NUTRIBOX_CONFIG?.GEMINI_API_KEY || '').trim();
+      if (!apiKey) {
+        return { text: '', model: '', error: 'missing-key', detail: '' };
+      }
+
+      if (apiKey.length < 20 || /\s/.test(apiKey)) {
+        return { text: '', model: '', error: 'invalid-key', detail: 'Replace GEMINI_API_KEY in config.js with the full Google AI Studio key, without spaces.' };
+      }
+
+      const payload = {
+        systemInstruction: {
+          parts: [{ text: generalAiSystemInstruction }]
+        },
+        contents: [
+          {
+            role: 'user',
+            parts: [{ text: userQuestion }]
+          }
+        ],
+        generationConfig: {
+          maxOutputTokens: 700
+        }
+      };
+
+      // Model failover keeps live AI responses available even if one model is unavailable.
+      const configuredModelChain = window.NUTRIBOX_CONFIG?.GEMINI_MODEL_CHAIN;
+      const modelChain = Array.isArray(configuredModelChain) && configuredModelChain.length
+        ? configuredModelChain
+        : ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'];
+      let lastError = 'unknown';
+      let lastDetail = '';
+
+      for (const modelName of modelChain) {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent`;
+
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': apiKey
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            let errorBody = null;
+            try {
+              errorBody = await response.json();
+            } catch (_) {
+              errorBody = null;
+            }
+            const apiMessage = errorBody?.error?.message || '';
+            const apiStatus = (errorBody?.error?.status || '').toLowerCase();
+
+            if (response.status === 400) {
+              lastError = 'bad-request';
+              lastDetail = apiMessage || 'Bad request sent to Gemini API.';
+            } else if (response.status === 401 || response.status === 403) {
+              if (apiStatus.includes('permission_denied') || /referer|origin|apikey|api key|permission/i.test(apiMessage)) {
+                lastError = 'permission-denied';
+                lastDetail = apiMessage || 'API key restriction or permission issue.';
+              } else {
+                lastError = 'auth-failed';
+                lastDetail = apiMessage || 'Authentication failed for Gemini API.';
+              }
+            } else if (response.status === 404) {
+              lastError = 'model-unavailable';
+              lastDetail = apiMessage || `Model ${modelName} is unavailable for this key.`;
+            } else if (response.status === 429) {
+              lastError = 'quota-exceeded';
+              lastDetail = apiMessage || 'Rate limit or quota exceeded.';
+            } else if (response.status >= 500) {
+              lastError = 'server-error';
+              lastDetail = apiMessage || 'Gemini service temporary server issue.';
+            } else {
+              lastError = `http-${response.status}`;
+              lastDetail = apiMessage || 'Unexpected Gemini API error.';
+            }
+            continue;
+          }
+
+          const data = await response.json();
+          const candidate = data?.candidates?.[0] || {};
+          const parts = candidate?.content?.parts || [];
+          const answer = parts.map(part => part.text || '').join(' ').trim();
+          if (answer) {
+            const finishReason = candidate.finishReason || '';
+            if (finishReason === 'MAX_TOKENS') {
+              return {
+                text: answer + ' ...',
+                model: modelName,
+                error: '',
+                detail: 'The response reached the output limit.'
+              };
+            }
+            return { text: answer, model: modelName, error: '', detail: '' };
+          }
+          lastError = 'empty-response';
+          lastDetail = `Gemini returned an empty response on ${modelName}.`;
+        } catch (error) {
+          lastError = 'network-error';
+          lastDetail = error?.message || 'Network request failed before Gemini responded.';
+        }
+      }
+
+      return { text: '', model: '', error: lastError, detail: lastDetail };
+    }
+
+    function speakAssistantReply(text) {
+      if (!speechSynthesisSupported || !voiceState.speakerEnabled) {
+        setVoiceMode(voiceState.micEnabled ? 'voice-mode-listening' : 'voice-mode-idle', voiceState.micEnabled ? 'Listening...' : 'AI is ready');
+        if (voiceState.micEnabled) startListening();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 1;
+      utterance.pitch = 1;
+
+      const voice = window.speechSynthesis.getVoices().find(v => /en-IN|en-GB|en-US/i.test(v.lang || ''));
+      if (voice) utterance.voice = voice;
+
+      utterance.onstart = () => {
+        voiceState.speaking = true;
+        setVoiceMode('voice-mode-speaking', 'AI is speaking...');
+      };
+
+      utterance.onend = () => {
+        voiceState.speaking = false;
+        setVoiceMode(voiceState.micEnabled ? 'voice-mode-listening' : 'voice-mode-idle', voiceState.micEnabled ? 'Listening...' : 'AI is ready');
+        if (voiceState.micEnabled) startListening();
+      };
+
+      utterance.onerror = () => {
+        voiceState.speaking = false;
+        setVoiceMode(voiceState.micEnabled ? 'voice-mode-listening' : 'voice-mode-idle', 'Audio output is unavailable. Showing text response.');
+        if (voiceState.micEnabled) startListening();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    async function handleVoiceQuestion(questionText) {
+      const question = (questionText || '').trim();
+      if (!question || !voiceState.callActive) return;
+
+      appendVoiceTranscript('user', question);
+      setVoiceMode('voice-mode-idle', 'AI is thinking...');
+      const aiResult = await fetchAIAnswer(question);
+      let answer = aiResult.text;
+
+      if (answer) {
+        setVoiceWarning('');
+      } else {
+        if (aiResult.error === 'missing-key') {
+          answer = buildOfflineReply(question, aiResult.error, aiResult.detail);
+          setVoiceWarning('Gemini key missing. Update GEMINI_API_KEY in config.js to enable live AI voice answers.');
+        } else if (aiResult.error === 'invalid-key') {
+          answer = buildOfflineReply(question, aiResult.error, aiResult.detail);
+          setVoiceWarning(`Gemini key format issue: ${aiResult.detail}`);
+        } else if (aiResult.error === 'permission-denied' || aiResult.error === 'auth-failed') {
+          answer = buildOfflineReply(question, aiResult.error, aiResult.detail);
+          setVoiceWarning(`Gemini auth/permission error: ${aiResult.detail || 'Check API key restrictions in Google AI Studio.'}`);
+        } else if (aiResult.error === 'quota-exceeded') {
+          answer = buildOfflineReply(question, aiResult.error, aiResult.detail);
+          setVoiceWarning(`Gemini quota/rate limit: ${aiResult.detail || 'Wait a bit or check plan limits.'}`);
+        } else if (aiResult.error === 'model-unavailable') {
+          answer = buildOfflineReply(question, aiResult.error, aiResult.detail);
+          setVoiceWarning(`Gemini model availability issue: ${aiResult.detail || 'Enable access to supported models.'}`);
+        } else if (aiResult.error === 'network-error') {
+          answer = buildOfflineReply(question, aiResult.error, aiResult.detail);
+          setVoiceWarning(`Network error: ${aiResult.detail || 'Unable to reach Gemini endpoint.'}`);
+        } else {
+          answer = buildOfflineReply(question, aiResult.error, aiResult.detail);
+          setVoiceWarning(`Live AI connection issue detected. ${aiResult.detail || 'Mic is still active; once Gemini is reachable, responses will resume.'}`);
+        }
+      }
+
+      appendVoiceTranscript('bot', answer);
+      speakAssistantReply(answer);
+    }
+
+    function initializeVoiceRecognition() {
+      if (!speechRecognitionSupported) {
+        voiceMicBtn.disabled = true;
+        voiceMicBtn.classList.add('muted');
+        setVoiceWarning('Your browser does not support speech recognition. Use text input below for the same AI responses.');
+        return;
+      }
+
+      if (!voiceSecureContextSupported) {
+        setVoiceWarning('Some browsers limit microphone capture on file mode. If Speak fails, open this page via localhost for best voice support.');
+      }
+
+      const recognition = new SpeechRecognitionImpl();
+      recognition.lang = 'en-IN';
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      let finalTranscript = '';
+
+      recognition.onstart = () => {
+        voiceState.listening = true;
+        voiceState.micRetryCount = 0;
+        finalTranscript = '';
+        setVoiceMode('voice-mode-listening', 'Listening...');
+      };
+
+      recognition.onresult = event => {
+        let interim = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const segment = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += segment + ' ';
+          } else {
+            interim += segment;
+          }
+        }
+        if (interim.trim()) {
+          setVoiceMode('voice-mode-listening', `Listening... ${interim.trim()}`);
+        }
+      };
+
+      recognition.onerror = event => {
+        voiceState.listening = false;
+        const errorCode = event?.error || 'unknown';
+        if (errorCode === 'not-allowed' || errorCode === 'service-not-allowed') {
+          voiceState.micEnabled = false;
+          setMicButtonState();
+          setVoiceMode('voice-mode-idle', 'Microphone permission blocked. Please allow mic access and try again.');
+          setVoiceWarning('Microphone access is blocked. Use the browser address-bar site settings to allow microphone permission, then tap Speak again.');
+          return;
+        }
+
+        if (errorCode === 'network') {
+          setVoiceWarning('Voice recognition is reconnecting. If issues continue, run from localhost for a more stable mic session.');
+          const retryDelay = Math.min(2500, 800 + (voiceState.micRetryCount * 350));
+          voiceState.micRetryCount += 1;
+          scheduleListeningRestart(retryDelay, 'Voice recognition reconnecting...');
+          return;
+        }
+
+        if (errorCode === 'no-speech') {
+          scheduleListeningRestart(400, 'No speech detected. Listening again...');
+          return;
+        }
+
+        setVoiceMode(voiceState.micEnabled ? 'voice-mode-listening' : 'voice-mode-idle', 'Microphone issue detected. You can still type your question below.');
+      };
+
+      recognition.onend = () => {
+        voiceState.listening = false;
+        const cleaned = finalTranscript.trim();
+        if (cleaned) {
+          handleVoiceQuestion(cleaned);
+          return;
+        }
+        if (voiceState.callActive && voiceState.micEnabled && !voiceState.speaking) {
+          scheduleListeningRestart(700, 'Listening...');
+        } else if (!voiceState.speaking) {
+          setVoiceMode('voice-mode-idle', 'AI is ready');
+        }
+      };
+
+      voiceState.recognition = recognition;
+    }
+
+    function openVoiceAssistant() {
+      voiceCallOverlay.classList.add('open');
+      voiceCallOverlay.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('voice-call-open');
+      voiceState.callActive = true;
+      voiceState.micEnabled = speechRecognitionSupported;
+      setMicButtonState();
+      resetVoiceCallSession();
+      setVoiceWarning('');
+      if (!speechRecognitionSupported) {
+        setVoiceWarning('Your browser does not support speech recognition. Use text input below for the same AI responses.');
+      } else if (!voiceSecureContextSupported) {
+        setVoiceWarning('Some browsers limit microphone capture on file mode. If Speak fails, open this page via localhost for best voice support.');
+      }
+      if (speechRecognitionSupported) {
+        setVoiceMode('voice-mode-speaking', 'AI is speaking...');
+      } else {
+        setVoiceMode('voice-mode-idle', 'Type your question below');
+      }
+      if (speechRecognitionSupported) {
+        speakAssistantReply(voiceGreeting);
+      }
+      voiceTextInput.focus();
+    }
+
+    function closeVoiceAssistant() {
+      voiceState.callActive = false;
+      voiceState.micEnabled = false;
+      voiceState.micRetryCount = 0;
+      voiceState.listening = false;
+      stopListening();
+      if (speechSynthesisSupported) window.speechSynthesis.cancel();
+      voiceState.speaking = false;
+      stopVoiceTimer();
+      voiceCallOverlay.classList.remove('open');
+      voiceCallOverlay.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('voice-call-open');
+      setVoiceMode('voice-mode-idle', 'Tap Speak to start talking');
+      setMicButtonState();
+    }
+
+    function toggleMic() {
+      if (!speechRecognitionSupported) return;
+      voiceState.micEnabled = !voiceState.micEnabled;
+      setMicButtonState();
+      if (voiceState.micEnabled) {
+        if (voiceSecureContextSupported) {
+          setVoiceWarning('');
+        }
+        setVoiceMode('voice-mode-listening', 'Listening...');
+        startListening();
+      } else {
+        stopListening();
+        setVoiceMode('voice-mode-idle', 'Microphone muted');
+      }
+    }
+
+    function toggleSpeaker() {
+      voiceState.speakerEnabled = !voiceState.speakerEnabled;
+      setSpeakerButtonState();
+      if (!voiceState.speakerEnabled && speechSynthesisSupported) {
+        window.speechSynthesis.cancel();
+        voiceState.speaking = false;
+        setVoiceMode(voiceState.micEnabled ? 'voice-mode-listening' : 'voice-mode-idle', 'Speaker off. Text-only replies enabled.');
+        if (voiceState.micEnabled) startListening();
+      } else if (voiceState.speakerEnabled) {
+        setVoiceMode(voiceState.micEnabled ? 'voice-mode-listening' : 'voice-mode-idle', 'Speaker on. AI will speak replies.');
+      }
+    }
+
+    function submitVoiceTextQuestion() {
+      const text = voiceTextInput.value.trim();
+      if (!text) return;
+      voiceTextInput.value = '';
+      handleVoiceQuestion(text);
+    }
+
+    initializeVoiceRecognition();
+    setSpeakerButtonState();
+    setMicButtonState();
+
+    voiceLauncher.addEventListener('click', openVoiceAssistant);
+    voiceLauncher.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openVoiceAssistant();
+      }
+    });
+    voiceMicBtn.addEventListener('click', toggleMic);
+    voiceEndBtn.addEventListener('click', closeVoiceAssistant);
+    voiceSpeakerBtn.addEventListener('click', toggleSpeaker);
+    voiceTextSend.addEventListener('click', submitVoiceTextQuestion);
+    voiceTextInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') submitVoiceTextQuestion();
+    });
+
+    voiceSuggestions.querySelectorAll('.voice-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const question = chip.dataset.voiceQuestion || chip.textContent;
+        handleVoiceQuestion(question);
+      });
+    });
+
+    voiceCallOverlay.addEventListener('click', e => {
+      if (e.target === voiceCallOverlay) closeVoiceAssistant();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && voiceState.callActive) closeVoiceAssistant();
+    });
+
+    window.openVoiceAssistant = openVoiceAssistant;
 
     /* ═══════ SCROLL REVEAL — ENHANCED ═══════ */
     const revealObserver = new IntersectionObserver(entries => {
