@@ -1,0 +1,5658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriBox — Healthy Food Within Everyone's Reach</title>
+  <meta name="description"
+    content="NutriBox makes nutritious food affordable for every family while supporting local farmers and reducing hunger. Explore our curated nutrition boxes, personalized recommendations, and social impact.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ═══════════════════════════════════════════════
+   DESIGN SYSTEM — TOKENS & VARIABLES
+   ═══════════════════════════════════════════════ */
+    :root {
+      --green-900: #1B4332;
+      --green-800: #2D6A4F;
+      --green-700: #40916C;
+      --green-600: #52B788;
+      --green-500: #74C69D;
+      --green-400: #95D5B2;
+      --green-300: #B7E4C7;
+      --green-200: #D8F3DC;
+      --green-100: #EDF7F0;
+      --orange-700: #C44536;
+      --orange-600: #E76F51;
+      --orange-500: #F4A261;
+      --orange-400: #F6BD60;
+      --orange-300: #FCDCA1;
+      --orange-200: #FEF0D5;
+      --cream-100: #FFFDF7;
+      --cream-200: #FFF8E8;
+      --cream-300: #FEFAE0;
+      --brown-900: #3D2C2E;
+      --brown-800: #5C4033;
+      --white: #FFFFFF;
+      --gray-50: #FAFAF9;
+      --gray-100: #F5F5F4;
+      --gray-200: #E7E5E4;
+      --gray-300: #D6D3D1;
+      --gray-400: #A8A29E;
+      --gray-500: #78716C;
+      --gray-600: #57534E;
+      --gray-700: #44403C;
+      --gray-800: #292524;
+      --gray-900: #1C1917;
+      --primary: var(--green-800);
+      --primary-light: var(--green-600);
+      --primary-lighter: var(--green-200);
+      --secondary: var(--orange-600);
+      --secondary-light: var(--orange-500);
+      --accent: var(--orange-400);
+      --bg: var(--cream-100);
+      --bg-alt: var(--cream-200);
+      --text: var(--gray-800);
+      --text-light: var(--gray-600);
+      --text-muted: var(--gray-500);
+      --heading: var(--green-900);
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --radius-sm: 0.5rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-xl: 1.5rem;
+      --radius-2xl: 2rem;
+      --radius-full: 9999px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.12);
+      --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --duration-fast: 150ms;
+      --duration-normal: 300ms;
+      --max-width: 1200px;
+      --header-height: 72px;
+    }
+
+    /* ═══════ RESET ═══════ */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--header-height);
+      font-size: 16px
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: var(--font-display);
+      color: var(--heading);
+      line-height: 1.2;
+      font-weight: 700
+    }
+
+    img {
+      max-width: 100%;
+      display: block
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      font-family: var(--font-body)
+    }
+
+    ul {
+      list-style: none
+    }
+
+    section {
+      scroll-margin-top: var(--header-height)
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 2rem
+    }
+
+    /* ═══════════════════════════════════════════════
+   LOADING SCREEN
+   ═══════════════════════════════════════════════ */
+    .loader-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: linear-gradient(135deg, var(--green-900), #163B2A);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity .6s ease, visibility .6s ease
+    }
+
+    .loader-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none
+    }
+
+    .loader-logo {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 2rem;
+      animation: loaderPulse 1.5s ease-in-out infinite
+    }
+
+    .loader-logo-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--green-500), var(--green-600));
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      box-shadow: 0 0 30px rgba(82, 183, 136, .4)
+    }
+
+    .loader-logo-text {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: white
+    }
+
+    .loader-bar-track {
+      width: 200px;
+      height: 3px;
+      background: rgba(255, 255, 255, .15);
+      border-radius: 3px;
+      overflow: hidden
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-400), var(--orange-400));
+      border-radius: 3px;
+      width: 0;
+      animation: loaderFill 2s ease forwards
+    }
+
+    .loader-tagline {
+      margin-top: 1rem;
+      font-size: .85rem;
+      color: var(--green-400);
+      font-weight: 500;
+      letter-spacing: .03em;
+      opacity: 0;
+      animation: fadeIn .5s ease .5s forwards
+    }
+
+    @keyframes loaderFill {
+      0% {
+        width: 0
+      }
+
+      100% {
+        width: 100%
+      }
+    }
+
+    @keyframes loaderPulse {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.03)
+      }
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1
+      }
+    }
+
+    /* ═══════════════════════════════════════════════
+   CUSTOM CURSOR
+   ═══════════════════════════════════════════════ */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 99998;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity .3s
+    }
+
+    body.cursor-ready .cursor-dot,
+    body.cursor-ready .cursor-ring {
+      opacity: 1
+    }
+
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      transform: translate(-50%, -50%)
+    }
+
+    .cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 2px solid rgba(45, 106, 79, .35);
+      transform: translate(-50%, -50%);
+      transition: width .2s, height .2s, border-color .2s, opacity .3s
+    }
+
+    body.cursor-hover .cursor-ring {
+      width: 52px;
+      height: 52px;
+      border-color: var(--secondary);
+      background: rgba(231, 111, 81, .08)
+    }
+
+    /* ═══════════════════════════════════════════════
+   UTILITY CLASSES
+   ═══════════════════════════════════════════════ */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: var(--font-display);
+      font-size: .82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--primary);
+      background: var(--primary-lighter);
+      padding: .4rem 1rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 1.25rem
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      margin-bottom: 1rem
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      max-width: 600px;
+      margin: 0 auto 3rem
+    }
+
+    .text-center {
+      text-align: center
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .85rem 1.75rem;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: .95rem;
+      transition: all .3s var(--ease-out);
+      position: relative;
+      overflow: hidden
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(255, 255, 255, .2), transparent);
+      opacity: 0;
+      transition: opacity .15s
+    }
+
+    .btn:hover::after {
+      opacity: 1
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 4px 15px rgba(45, 106, 79, .3)
+    }
+
+    .btn-primary:hover {
+      background: var(--green-700);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(45, 106, 79, .4)
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--white);
+      box-shadow: 0 4px 15px rgba(231, 111, 81, .3)
+    }
+
+    .btn-secondary:hover {
+      background: #d4603f;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(231, 111, 81, .4)
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary)
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--white);
+      transform: translateY(-2px)
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--primary);
+      box-shadow: var(--shadow-md)
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg)
+    }
+
+    /* ═══════ SCROLL REVEAL ═══════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .8s var(--ease-out), transform .8s var(--ease-out)
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity .8s var(--ease-out), transform .8s var(--ease-out)
+    }
+
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0)
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity .8s var(--ease-out), transform .8s var(--ease-out)
+    }
+
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0)
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(.85);
+      transition: opacity .8s var(--ease-out), transform .8s var(--ease-out)
+    }
+
+    .reveal-scale.visible {
+      opacity: 1;
+      transform: scale(1)
+    }
+
+    .reveal-rotate {
+      opacity: 0;
+      transform: perspective(600px) rotateY(15deg);
+      transition: opacity .8s var(--ease-out), transform .8s var(--ease-out)
+    }
+
+    .reveal-rotate.visible {
+      opacity: 1;
+      transform: perspective(600px) rotateY(0)
+    }
+
+    .d1 {
+      transition-delay: .1s
+    }
+
+    .d2 {
+      transition-delay: .2s
+    }
+
+    .d3 {
+      transition-delay: .3s
+    }
+
+    .d4 {
+      transition-delay: .4s
+    }
+
+    .d5 {
+      transition-delay: .5s
+    }
+
+    .d6 {
+      transition-delay: .6s
+    }
+
+    /* ═══════════════════════════════════════════════
+   HEADER & NAVIGATION
+   ═══════════════════════════════════════════════ */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      z-index: 1000;
+      transition: all .3s var(--ease-out);
+      background: rgba(255, 253, 247, .85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid transparent
+    }
+
+    .header.scrolled {
+      background: rgba(255, 253, 247, .97);
+      border-bottom: 1px solid var(--gray-200);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, .06)
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--primary)
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--green-600), var(--green-800));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 10px rgba(45, 106, 79, .25)
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: .5rem .75rem;
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--text-light);
+      transition: color .15s;
+      white-space: nowrap
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary)
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      right: 50%;
+      height: 2px;
+      background: var(--primary);
+      transition: all .3s var(--ease-out);
+      border-radius: 1px
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      left: .75rem;
+      right: .75rem
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem
+    }
+
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .4rem .75rem;
+      background: var(--green-200);
+      border-radius: var(--radius-full);
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      transition: background .15s
+    }
+
+    .lang-switcher:hover {
+      background: var(--green-300)
+    }
+
+    .lang-switcher select {
+      background: transparent;
+      border: none;
+      font-family: var(--font-body);
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      outline: none
+    }
+
+    .loyalty-badge {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .4rem .75rem;
+      background: linear-gradient(135deg, var(--orange-500), var(--orange-600));
+      color: white;
+      border-radius: var(--radius-full);
+      font-size: .78rem;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(231, 111, 81, .3)
+    }
+
+    .cart-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      background: var(--primary-lighter);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.1rem;
+      transition: all .15s
+    }
+
+    .cart-btn:hover {
+      background: var(--green-300);
+      transform: scale(1.05)
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 20px;
+      height: 20px;
+      background: var(--secondary);
+      color: white;
+      border-radius: 50%;
+      font-size: .7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg)
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      background: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px
+    }
+
+    .mobile-toggle span {
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all .3s
+    }
+
+    .top-bar {
+      background: linear-gradient(90deg, var(--green-900), var(--green-800), var(--green-900));
+      color: var(--green-200);
+      text-align: center;
+      padding: .5rem;
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .02em
+    }
+
+    .top-bar strong {
+      color: var(--orange-400)
+    }
+
+    /* ═══════════════════════════════════════════════
+   HERO SECTION — 3D ENHANCED
+   ═══════════════════════════════════════════════ */
+    #home {
+      padding-top: calc(var(--header-height) + 2rem)
+    }
+
+    .hero {
+      min-height: calc(100vh - var(--header-height));
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--cream-100) 0%, #E8F5E9 30%, var(--green-200) 60%, var(--cream-200) 100%)
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0
+    }
+
+    #particle-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: 4rem 0
+    }
+
+    .hero-content {
+      max-width: 560px
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(255, 255, 255, .85);
+      backdrop-filter: blur(10px);
+      padding: .5rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--green-300);
+      animation: fadeSlideUp .7s var(--ease-out) .3s both
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      font-weight: 900;
+      line-height: 1.08;
+      margin-bottom: 1.25rem;
+      animation: fadeSlideUp .7s var(--ease-out) .45s both
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--secondary), var(--orange-500));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      max-width: 480px;
+      animation: fadeSlideUp .7s var(--ease-out) .6s both
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      animation: fadeSlideUp .7s var(--ease-out) .75s both
+    }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      animation: fadeSlideUp .7s var(--ease-out) .9s both
+    }
+
+    .hero-trust-item {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .85rem;
+      color: var(--text-muted)
+    }
+
+    .hero-trust-item i {
+      color: var(--green-600)
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeSlideUp .9s var(--ease-out) .5s both
+    }
+
+    /* 3D perspective card in hero */
+    .hero-3d-card {
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 1/1;
+      position: relative;
+      perspective: 800px
+    }
+
+    .hero-3d-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform .1s ease-out
+    }
+
+    .hero-3d-face {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .7));
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-2xl);
+      box-shadow: 0 25px 60px rgba(27, 67, 50, .15), 0 0 0 1px rgba(255, 255, 255, .5) inset;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden
+    }
+
+    .hero-3d-face::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--green-600), var(--orange-500), var(--green-400))
+    }
+
+    .hero-3d-face::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .3), transparent 60%);
+      pointer-events: none
+    }
+
+    .hero-food-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .85rem;
+      margin-bottom: 1.5rem;
+      width: 100%
+    }
+
+    .hero-food-item {
+      aspect-ratio: 1;
+      background: var(--green-100);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .4s var(--ease-spring), box-shadow .3s;
+      cursor: default;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero-food-item:nth-child(even) {
+      background: var(--orange-200)
+    }
+
+    .hero-food-item:hover {
+      transform: scale(1.1) rotate(-3deg);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .1)
+    }
+
+    .hero-food-item .food-icon {
+      font-size: 1.3rem;
+      position: relative;
+      z-index: 1
+    }
+
+    .hero-food-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .4), transparent);
+      pointer-events: none
+    }
+
+    .hero-card-text {
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--text);
+      font-size: .95rem
+    }
+
+    .hero-card-text span {
+      color: var(--primary)
+    }
+
+    .hero-float-card {
+      position: absolute;
+      background: rgba(255, 255, 255, .95);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-lg);
+      padding: .75rem 1rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .1);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .85rem;
+      font-weight: 600;
+      z-index: 3;
+      border: 1px solid rgba(255, 255, 255, .5)
+    }
+
+    .hero-float-card.card-1 {
+      top: 5%;
+      left: -5%;
+      animation: floatA 5s ease-in-out infinite
+    }
+
+    .hero-float-card.card-2 {
+      bottom: 10%;
+      right: -5%;
+      animation: floatB 6s ease-in-out infinite
+    }
+
+    .hero-float-card.card-3 {
+      bottom: 40%;
+      left: -12%;
+      animation: floatC 7s ease-in-out infinite
+    }
+
+    .float-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem
+    }
+
+    .float-icon.green {
+      background: var(--green-200);
+      color: var(--green-800)
+    }
+
+    .float-icon.orange {
+      background: var(--orange-200);
+      color: var(--orange-600)
+    }
+
+    .float-icon.yellow {
+      background: #FEF3C7;
+      color: #92400E
+    }
+
+    @keyframes floatA {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg)
+      }
+
+      33% {
+        transform: translate(8px, -12px) rotate(1deg)
+      }
+
+      66% {
+        transform: translate(-5px, 8px) rotate(-1deg)
+      }
+    }
+
+    @keyframes floatB {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg)
+      }
+
+      50% {
+        transform: translate(-10px, -8px) rotate(-1deg)
+      }
+    }
+
+    @keyframes floatC {
+
+      0%,
+      100% {
+        transform: translate(0, 0)
+      }
+
+      40% {
+        transform: translate(6px, -10px)
+      }
+
+      80% {
+        transform: translate(-4px, 6px)
+      }
+    }
+
+    body.page-opening .hero {
+      perspective: 1600px
+    }
+
+    body.page-opening .hero-inner,
+    body.page-opening .hero-visual {
+      transform-style: preserve-3d
+    }
+
+    body.page-opening #hero-canvas,
+    body.page-opening #particle-canvas {
+      opacity: 0;
+      transform: scale(.92) rotateX(12deg) translateY(24px);
+      filter: blur(8px);
+      transition: opacity .9s ease, transform 1.1s var(--ease-spring), filter .9s ease
+    }
+
+    body.page-opened #hero-canvas,
+    body.page-opened #particle-canvas {
+      opacity: 1;
+      transform: none;
+      filter: none
+    }
+
+    body.page-opening .hero-3d-card {
+      opacity: 0;
+      transform: translate3d(0, 72px, -140px) rotateX(26deg) rotateY(-18deg) scale(.82);
+      filter: blur(10px);
+      transition: opacity .85s ease, transform 1.1s var(--ease-spring), filter .85s ease;
+      will-change: transform, opacity, filter
+    }
+
+    body.page-opened .hero-3d-card {
+      opacity: 1;
+      transform: none;
+      filter: none
+    }
+
+    body.page-opening .hero-float-card {
+      opacity: 0;
+      filter: blur(5px);
+      transition: opacity .8s ease, filter .8s ease
+    }
+
+    body.page-opened .hero-float-card {
+      opacity: 1;
+      filter: none
+    }
+
+    body.page-opening .hero-float-card.card-1 {
+      transition-delay: .35s
+    }
+
+    body.page-opening .hero-float-card.card-2 {
+      transition-delay: .5s
+    }
+
+    body.page-opening .hero-float-card.card-3 {
+      transition-delay: .65s
+    }
+
+    /* ═══════════════════════════════════════════════
+   INTRO SECTION
+   ═══════════════════════════════════════════════ */
+    .intro-section {
+      padding: 5rem 0;
+      background: var(--white);
+      position: relative;
+      overflow: hidden
+    }
+
+    .intro-section::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(82, 183, 136, .06), transparent 70%);
+      border-radius: 50%
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center
+    }
+
+    .intro-visual {
+      position: relative
+    }
+
+    .intro-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--green-200);
+      border-radius: var(--radius-2xl);
+      position: relative;
+      overflow: hidden
+    }
+
+    .intro-img-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .intro-stat-card {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      border: 1px solid var(--gray-100)
+    }
+
+    .intro-stat-card .number {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary)
+    }
+
+    .intro-stat-card .label {
+      font-size: .8rem;
+      color: var(--text-muted);
+      font-weight: 500
+    }
+
+    .intro-content h2 {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      margin-bottom: 1.25rem
+    }
+
+    .intro-content p {
+      color: var(--text-light);
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem
+    }
+
+    .intro-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem
+    }
+
+    .intro-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: .5rem;
+      padding: 1rem;
+      background: var(--green-100);
+      border-radius: var(--radius-md);
+      transition: all .3s var(--ease-out)
+    }
+
+    .intro-feature:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm)
+    }
+
+    .intro-feature i {
+      color: var(--green-600);
+      font-size: 1.1rem;
+      margin-top: 2px
+    }
+
+    .intro-feature span {
+      font-size: .9rem;
+      font-weight: 500
+    }
+
+    /* ═══════════════════════════════════════════════
+   WHY HEALTHY EATING SECTION
+   ═══════════════════════════════════════════════ */
+    .why-section {
+      padding: 5rem 0;
+      background: linear-gradient(180deg, var(--white), var(--cream-100))
+    }
+
+    .why-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem
+    }
+
+    .why-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-100);
+      transition: all .4s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d
+    }
+
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-600), var(--green-400));
+      transform: scaleX(0);
+      transition: transform .4s var(--ease-out)
+    }
+
+    .why-card:hover {
+      box-shadow: var(--shadow-lg)
+    }
+
+    .why-card:hover::before {
+      transform: scaleX(1)
+    }
+
+    .why-card-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+      transition: transform .4s var(--ease-spring)
+    }
+
+    .why-card:nth-child(1) .why-card-icon {
+      background: linear-gradient(135deg, var(--green-200), var(--green-300));
+      color: var(--green-800)
+    }
+
+    .why-card:nth-child(2) .why-card-icon {
+      background: linear-gradient(135deg, var(--orange-200), var(--orange-300));
+      color: var(--orange-600)
+    }
+
+    .why-card:nth-child(3) .why-card-icon {
+      background: linear-gradient(135deg, #DBEAFE, #BFDBFE);
+      color: #1E40AF
+    }
+
+    .why-card:hover .why-card-icon {
+      transform: scale(1.1) rotate(-5deg)
+    }
+
+    .why-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: .5rem
+    }
+
+    .why-card p {
+      font-size: .92rem;
+      color: var(--text-light)
+    }
+
+    /* ═══════════════════════════════════════════════
+   ★ WHY THIS IS UNIQUE SECTION (NEW)
+   ═══════════════════════════════════════════════ */
+    .unique-section {
+      padding: 5rem 0;
+      background: linear-gradient(160deg, var(--green-900) 0%, #1A3C34 40%, #162E28 100%);
+      color: white;
+      position: relative;
+      overflow: hidden
+    }
+
+    .unique-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='80' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='1' fill='rgba(255,255,255,.03)'/%3E%3C/svg%3E")
+    }
+
+    .unique-section::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(82, 183, 136, .12), transparent 65%);
+      border-radius: 50%;
+      animation: floatA 20s ease-in-out infinite
+    }
+
+    .unique-section .section-label {
+      background: rgba(255, 255, 255, .1);
+      color: var(--green-300)
+    }
+
+    .unique-section .section-title {
+      color: white;
+      font-size: clamp(2rem, 4vw, 3rem)
+    }
+
+    .unique-section .section-subtitle {
+      color: var(--green-400)
+    }
+
+    .unique-pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+      z-index: 1
+    }
+
+    .unique-pillar {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: rgba(255, 255, 255, .06);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255, 255, 255, .08);
+      transition: all .4s var(--ease-out);
+      transform-style: preserve-3d
+    }
+
+    .unique-pillar:hover {
+      background: rgba(255, 255, 255, .1);
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, .2)
+    }
+
+    .unique-pillar-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      position: relative
+    }
+
+    .unique-pillar:nth-child(1) .unique-pillar-icon {
+      background: linear-gradient(135deg, rgba(82, 183, 136, .25), rgba(82, 183, 136, .1));
+      color: var(--green-400);
+      box-shadow: 0 0 30px rgba(82, 183, 136, .2)
+    }
+
+    .unique-pillar:nth-child(2) .unique-pillar-icon {
+      background: linear-gradient(135deg, rgba(244, 162, 97, .25), rgba(244, 162, 97, .1));
+      color: var(--orange-400);
+      box-shadow: 0 0 30px rgba(244, 162, 97, .2)
+    }
+
+    .unique-pillar:nth-child(3) .unique-pillar-icon {
+      background: linear-gradient(135deg, rgba(96, 165, 250, .25), rgba(96, 165, 250, .1));
+      color: #93C5FD;
+      box-shadow: 0 0 30px rgba(96, 165, 250, .2)
+    }
+
+    .unique-pillar:nth-child(4) .unique-pillar-icon {
+      background: linear-gradient(135deg, rgba(251, 191, 36, .25), rgba(251, 191, 36, .1));
+      color: var(--orange-400);
+      box-shadow: 0 0 30px rgba(251, 191, 36, .2)
+    }
+
+    .unique-pillar-icon::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 255, 255, .1);
+      animation: spinSlow 20s linear infinite
+    }
+
+    @keyframes spinSlow {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .unique-pillar h3 {
+      color: white;
+      font-size: 1.05rem;
+      margin-bottom: .5rem
+    }
+
+    .unique-pillar p {
+      font-size: .85rem;
+      color: var(--green-400);
+      line-height: 1.6
+    }
+
+    .unique-summary {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 2rem 2.5rem;
+      background: rgba(255, 255, 255, .05);
+      border-radius: var(--radius-2xl);
+      border: 1px solid rgba(255, 255, 255, .08);
+      backdrop-filter: blur(8px)
+    }
+
+    .unique-summary p {
+      font-size: 1.1rem;
+      color: var(--green-300);
+      line-height: 1.8;
+      font-weight: 400
+    }
+
+    .unique-summary p strong {
+      color: white;
+      font-weight: 600
+    }
+
+    /* ═══════════════════════════════════════════════
+   PRODUCTS — NUTRITION BOXES
+   ═══════════════════════════════════════════════ */
+    #nutrition-boxes {
+      padding: 5rem 0;
+      background: var(--cream-100)
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-100);
+      transition: all .4s var(--ease-out);
+      position: relative;
+      transform-style: preserve-3d
+    }
+
+    .product-card:hover {
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .12)
+    }
+
+    .product-card-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--secondary);
+      color: white;
+      padding: .3rem .7rem;
+      border-radius: var(--radius-full);
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      z-index: 1
+    }
+
+    .product-card-image {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden
+    }
+
+    .product-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s var(--ease-out)
+    }
+
+    .product-card:hover .product-card-image img {
+      transform: scale(1.08)
+    }
+
+    .product-card-image::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: linear-gradient(transparent, rgba(255, 255, 255, .3));
+      z-index: 1
+    }
+
+    .product-card-body {
+      padding: 1.25rem
+    }
+
+    .product-card-audience {
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: .25rem
+    }
+
+    .product-card-name {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: .35rem
+    }
+
+    .product-card-price {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: .75rem
+    }
+
+    .product-card-price small {
+      font-size: .75rem;
+      font-weight: 500;
+      color: var(--text-muted)
+    }
+
+    .product-card-meta {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: .75rem;
+      padding-bottom: .75rem;
+      border-bottom: 1px solid var(--gray-100)
+    }
+
+    .product-meta-item {
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      font-size: .8rem;
+      color: var(--text-light)
+    }
+
+    .product-meta-item i {
+      color: var(--green-600);
+      font-size: .75rem
+    }
+
+    .product-card-ingredients {
+      font-size: .82rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      line-height: 1.5
+    }
+
+    .product-card-ingredients strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: .2rem;
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .05em
+    }
+
+    .product-card-actions {
+      display: flex;
+      gap: .5rem
+    }
+
+    .product-card-actions .btn {
+      flex: 1;
+      justify-content: center;
+      padding: .65rem;
+      font-size: .83rem
+    }
+
+    .product-card-actions .btn-icon {
+      flex: none;
+      width: 40px;
+      padding: 0;
+      justify-content: center;
+      background: var(--green-100);
+      color: var(--primary);
+      border-radius: var(--radius-md)
+    }
+
+    .product-card-actions .btn-icon:hover {
+      background: var(--green-200)
+    }
+
+    /* ═══════════════════════════════════════════════
+   TESTIMONIALS
+   ═══════════════════════════════════════════════ */
+    .testimonials-section {
+      padding: 5rem 0;
+      background: var(--white)
+    }
+
+    .testimonials-track {
+      display: flex;
+      gap: 1.5rem;
+      overflow: hidden;
+      position: relative
+    }
+
+    .testimonial-card {
+      min-width: calc(33.333% - 1rem);
+      background: var(--cream-100);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      position: relative;
+      transition: all .4s var(--ease-out);
+      border: 1px solid var(--gray-100);
+      transform-style: preserve-3d
+    }
+
+    .testimonial-stars {
+      color: var(--orange-500);
+      font-size: .9rem;
+      margin-bottom: .75rem;
+      letter-spacing: 2px
+    }
+
+    .testimonial-text {
+      font-size: .98rem;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+      font-style: italic;
+      line-height: 1.7
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: .75rem
+    }
+
+    .testimonial-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white
+    }
+
+    .testimonial-card:nth-child(1) .testimonial-avatar {
+      background: linear-gradient(135deg, var(--green-600), var(--green-800))
+    }
+
+    .testimonial-card:nth-child(2) .testimonial-avatar {
+      background: linear-gradient(135deg, var(--orange-500), var(--orange-600))
+    }
+
+    .testimonial-card:nth-child(3) .testimonial-avatar {
+      background: linear-gradient(135deg, #6366F1, #8B5CF6)
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      font-size: .95rem
+    }
+
+    .testimonial-role {
+      font-size: .82rem;
+      color: var(--text-muted)
+    }
+
+    .testimonial-controls {
+      display: flex;
+      justify-content: center;
+      gap: .75rem;
+      margin-top: 2rem
+    }
+
+    .testimonial-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gray-300);
+      border: none;
+      cursor: pointer;
+      transition: all .3s
+    }
+
+    .testimonial-dot.active {
+      background: var(--primary);
+      width: 28px;
+      border-radius: 5px
+    }
+
+    /* ═══════════════════════════════════════════════
+   IMPACT STATS BANNER
+   ═══════════════════════════════════════════════ */
+    .impact-stats-section {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, var(--green-900) 0%, var(--green-800) 100%);
+      color: white;
+      position: relative;
+      overflow: hidden
+    }
+
+    .impact-stats-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(255,255,255,0.04)'/%3E%3C/svg%3E")
+    }
+
+    .impact-stats-section .section-label {
+      background: rgba(255, 255, 255, .12);
+      color: var(--green-300)
+    }
+
+    .impact-stats-section .section-title {
+      color: white
+    }
+
+    .impact-stats-section .section-subtitle {
+      color: var(--green-300)
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      position: relative;
+      z-index: 1
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 2rem 1.25rem;
+      background: rgba(255, 255, 255, .06);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255, 255, 255, .08);
+      transition: all .4s var(--ease-out)
+    }
+
+    .stat-card:hover {
+      background: rgba(255, 255, 255, .1);
+      transform: translateY(-4px)
+    }
+
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto .75rem;
+      background: rgba(255, 255, 255, .12);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      color: var(--orange-400);
+      line-height: 1;
+      margin-bottom: .3rem
+    }
+
+    .stat-label {
+      font-size: .88rem;
+      color: var(--green-300);
+      font-weight: 500
+    }
+
+    /* ═══════════════════════════════════════════════
+   PERSONALIZED NUTRITION QUIZ
+   ═══════════════════════════════════════════════ */
+    #personalized-nutrition {
+      padding: 5rem 0;
+      background: var(--cream-200)
+    }
+
+    .quiz-container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+      border: 1px solid var(--gray-100)
+    }
+
+    .quiz-progress {
+      height: 4px;
+      background: var(--gray-100);
+      position: relative
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-600), var(--green-400));
+      transition: width .5s var(--ease-out);
+      border-radius: 0 2px 2px 0
+    }
+
+    .quiz-header {
+      padding: 2rem 2rem 0;
+      text-align: center
+    }
+
+    .quiz-step-indicator {
+      font-size: .82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: .5rem
+    }
+
+    .quiz-question {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--heading)
+    }
+
+    .quiz-body {
+      padding: 2rem
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem
+    }
+
+    .quiz-option {
+      padding: 1.25rem;
+      background: var(--gray-50);
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all .2s;
+      text-align: center;
+      font-weight: 500;
+      position: relative
+    }
+
+    .quiz-option:hover {
+      border-color: var(--green-400);
+      background: var(--green-100)
+    }
+
+    .quiz-option.selected {
+      border-color: var(--primary);
+      background: var(--green-100);
+      color: var(--primary);
+      font-weight: 600
+    }
+
+    .quiz-option.selected::after {
+      content: '✓';
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: .8rem;
+      color: var(--primary);
+      font-weight: 700
+    }
+
+    .quiz-option-icon {
+      font-size: 1.4rem;
+      display: block;
+      margin-bottom: .3rem
+    }
+
+    .quiz-slider-group {
+      text-align: center
+    }
+
+    .quiz-slider-value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: .75rem
+    }
+
+    .quiz-slider {
+      width: 100%;
+      appearance: none;
+      height: 6px;
+      background: var(--gray-200);
+      border-radius: 3px;
+      outline: none
+    }
+
+    .quiz-slider::-webkit-slider-thumb {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      background: var(--primary);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(45, 106, 79, .3)
+    }
+
+    .quiz-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      background: var(--primary);
+      border-radius: 50%;
+      cursor: pointer;
+      border: none
+    }
+
+    .quiz-slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: .8rem;
+      color: var(--text-muted);
+      margin-top: .5rem
+    }
+
+    .quiz-footer {
+      padding: 0 2rem 2rem;
+      display: flex;
+      justify-content: space-between
+    }
+
+    .quiz-step {
+      display: none
+    }
+
+    .quiz-step.active {
+      display: block
+    }
+
+    .quiz-result {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem
+    }
+
+    .quiz-result.active {
+      display: block
+    }
+
+    .quiz-result-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--green-400), var(--green-600));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 1.5rem;
+      animation: popIn .5s var(--ease-spring);
+      box-shadow: 0 0 30px rgba(82, 183, 136, .3)
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0)
+      }
+
+      100% {
+        transform: scale(1)
+      }
+    }
+
+    .quiz-result h3 {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: .5rem
+    }
+
+    .quiz-result-box {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: .75rem
+    }
+
+    .quiz-result-desc {
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto
+    }
+
+    .quiz-result-price {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 1.5rem
+    }
+
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: linear-gradient(135deg, #EDE9FE, #DDD6FE);
+      color: #6D28D9;
+      padding: .4rem .8rem;
+      border-radius: var(--radius-full);
+      font-size: .78rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem
+    }
+
+    /* ═══════════════════════════════════════════════
+   FARMER MARKETPLACE
+   ═══════════════════════════════════════════════ */
+    #farmer-marketplace {
+      padding: 5rem 0;
+      background: var(--white)
+    }
+
+    .farmer-section-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start
+    }
+
+    .farmer-info h2 {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      margin-bottom: 1.25rem
+    }
+
+    .farmer-info p {
+      color: var(--text-light);
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem
+    }
+
+    .farmer-benefits {
+      display: grid;
+      gap: .75rem;
+      margin-top: 1.5rem
+    }
+
+    .farmer-benefit {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--green-100);
+      border-radius: var(--radius-md);
+      transition: transform .3s
+    }
+
+    .farmer-benefit:hover {
+      transform: translateX(4px)
+    }
+
+    .farmer-benefit-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      background: var(--green-600);
+      color: white;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .farmer-benefit-text {
+      font-weight: 600;
+      font-size: .92rem
+    }
+
+    .farmer-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem
+    }
+
+    .farmer-card {
+      background: var(--cream-100);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+      transition: all .4s var(--ease-out);
+      transform-style: preserve-3d
+    }
+
+    .farmer-card:hover {
+      box-shadow: var(--shadow-md)
+    }
+
+    .farmer-card-photo {
+      height: 130px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .farmer-card-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .farmer-verified {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--green-600);
+      color: white;
+      padding: .2rem .5rem;
+      border-radius: var(--radius-full);
+      font-size: .7rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: .2rem
+    }
+
+    .farmer-card-body {
+      padding: 1rem
+    }
+
+    .farmer-card-name {
+      font-weight: 700;
+      font-size: .95rem;
+      margin-bottom: .2rem
+    }
+
+    .farmer-card-location {
+      font-size: .8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      margin-bottom: .5rem
+    }
+
+    .farmer-card-produce {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .3rem
+    }
+
+    .farmer-card-produce span {
+      background: var(--green-200);
+      color: var(--green-800);
+      padding: .15rem .5rem;
+      border-radius: var(--radius-full);
+      font-size: .72rem;
+      font-weight: 600
+    }
+
+    .farmer-tracker {
+      margin-top: 1.5rem;
+      background: var(--cream-100);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      border: 1px solid var(--gray-200)
+    }
+
+    .farmer-tracker h4 {
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem
+    }
+
+    .tracker-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative
+    }
+
+    .tracker-steps::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 40px;
+      right: 40px;
+      height: 3px;
+      background: var(--gray-200)
+    }
+
+    .tracker-steps::after {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 40px;
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-600), var(--green-400))
+    }
+
+    .tracker-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      position: relative;
+      z-index: 1
+    }
+
+    .tracker-step-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      background: var(--gray-200);
+      color: var(--gray-500);
+      transition: all .3s
+    }
+
+    .tracker-step.complete .tracker-step-icon {
+      background: var(--green-600);
+      color: white
+    }
+
+    .tracker-step.active .tracker-step-icon {
+      background: var(--orange-500);
+      color: white;
+      box-shadow: 0 0 0 4px rgba(244, 162, 97, .3);
+      animation: pulse 2s ease-in-out infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 4px rgba(244, 162, 97, .3)
+      }
+
+      50% {
+        box-shadow: 0 0 0 8px rgba(244, 162, 97, .1)
+      }
+    }
+
+    .tracker-step-label {
+      font-size: .73rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 80px
+    }
+
+    .tracker-step.complete .tracker-step-label {
+      color: var(--primary)
+    }
+
+    .tracker-step.active .tracker-step-label {
+      color: var(--secondary)
+    }
+
+    .qr-section {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      background: linear-gradient(135deg, var(--green-100), var(--cream-200));
+      border-radius: var(--radius-xl);
+      padding: 1.5rem
+    }
+
+    .qr-code {
+      width: 90px;
+      height: 90px;
+      background: white;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-md)
+    }
+
+    .qr-code-pattern {
+      width: 70px;
+      height: 70px;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 1px
+    }
+
+    .qr-code-pattern span {
+      background: var(--gray-800);
+      border-radius: 1px
+    }
+
+    .qr-code-pattern span:nth-child(even) {
+      background: transparent
+    }
+
+    .qr-code-pattern span:nth-child(3n) {
+      background: var(--gray-800)
+    }
+
+    .qr-code-pattern span:nth-child(5n) {
+      background: transparent
+    }
+
+    .qr-info h4 {
+      font-size: .95rem;
+      margin-bottom: .25rem
+    }
+
+    .qr-info p {
+      font-size: .88rem;
+      color: var(--text-light)
+    }
+
+    /* ═══════════════════════════════════════════════
+   IMPACT DASHBOARD — CIRCULAR PROGRESS RINGS
+   ═══════════════════════════════════════════════ */
+    #impact-dashboard {
+      padding: 5rem 0;
+      background: var(--cream-100);
+      position: relative;
+      overflow: hidden
+    }
+
+    #impact-dashboard::before {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(82, 183, 136, .05), transparent 60%);
+      border-radius: 50%
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem
+    }
+
+    .impact-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-100);
+      transition: all .4s var(--ease-out);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d
+    }
+
+    .impact-card:hover {
+      box-shadow: var(--shadow-lg)
+    }
+
+    .impact-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(82, 183, 136, .06), transparent);
+      border-radius: 50%
+    }
+
+    .impact-ring-container {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 1rem
+    }
+
+    .impact-ring-svg {
+      width: 120px;
+      height: 120px;
+      transform: rotate(-90deg)
+    }
+
+    .impact-ring-bg {
+      fill: none;
+      stroke: var(--gray-100);
+      stroke-width: 8
+    }
+
+    .impact-ring-fill {
+      fill: none;
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1.5s var(--ease-out)
+    }
+
+    .impact-card:nth-child(1) .impact-ring-fill {
+      stroke: var(--green-600)
+    }
+
+    .impact-card:nth-child(2) .impact-ring-fill {
+      stroke: var(--orange-500)
+    }
+
+    .impact-card:nth-child(3) .impact-ring-fill {
+      stroke: #3B82F6
+    }
+
+    .impact-card:nth-child(4) .impact-ring-fill {
+      stroke: #059669
+    }
+
+    .impact-card:nth-child(5) .impact-ring-fill {
+      stroke: #DC2626
+    }
+
+    .impact-ring-value {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center
+    }
+
+    .impact-ring-percent {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--heading)
+    }
+
+    .impact-ring-label-sm {
+      font-size: .65rem;
+      color: var(--text-muted);
+      font-weight: 500
+    }
+
+    .impact-card-title {
+      font-size: .88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: .3rem
+    }
+
+    .impact-card-number {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--heading);
+      margin-bottom: .25rem
+    }
+
+    .impact-card-goal {
+      font-size: .78rem;
+      color: var(--text-muted)
+    }
+
+    .sdg-banner {
+      background: linear-gradient(135deg, var(--green-800), var(--green-900));
+      border-radius: var(--radius-2xl);
+      padding: 2rem 2.5rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      position: relative;
+      overflow: hidden
+    }
+
+    .sdg-banner::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(221, 166, 58, .15), transparent 70%);
+      border-radius: 50%
+    }
+
+    .sdg-visual {
+      width: 100px;
+      height: 100px;
+      flex-shrink: 0;
+      background: #DDA63A;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: .5rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(221, 166, 58, .3)
+    }
+
+    .sdg-visual .sdg-number {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1
+    }
+
+    .sdg-visual .sdg-text {
+      font-size: .55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      line-height: 1.2;
+      margin-top: .2rem
+    }
+
+    .sdg-content h3 {
+      color: white;
+      font-size: 1.25rem;
+      margin-bottom: .4rem
+    }
+
+    .sdg-content p {
+      color: var(--green-300);
+      font-size: .92rem
+    }
+
+    /* ═══════════════════════════════════════════════
+   SUBSCRIPTION PLANS
+   ═══════════════════════════════════════════════ */
+    #subscription-plans {
+      padding: 5rem 0;
+      background: var(--white)
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem
+    }
+
+    .plan-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      border: 2px solid var(--gray-200);
+      text-align: center;
+      transition: all .4s var(--ease-out);
+      position: relative;
+      transform-style: preserve-3d
+    }
+
+    .plan-card:hover {
+      border-color: var(--green-400);
+      box-shadow: var(--shadow-lg)
+    }
+
+    .plan-card.featured {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, var(--green-100), var(--white));
+      transform: scale(1.03);
+      box-shadow: var(--shadow-lg)
+    }
+
+    .plan-card.featured:hover {
+      transform: scale(1.03) translateY(-4px);
+      box-shadow: var(--shadow-xl)
+    }
+
+    .plan-popular {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--green-600), var(--green-700));
+      color: white;
+      padding: .35rem 1.25rem;
+      border-radius: var(--radius-full);
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      white-space: nowrap
+    }
+
+    .plan-icon-wrap {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem
+    }
+
+    .plan-card:nth-child(1) .plan-icon-wrap {
+      background: var(--green-200);
+      color: var(--green-800)
+    }
+
+    .plan-card:nth-child(2) .plan-icon-wrap {
+      background: linear-gradient(135deg, var(--green-400), var(--green-600));
+      color: white;
+      box-shadow: 0 4px 15px rgba(82, 183, 136, .3)
+    }
+
+    .plan-card:nth-child(3) .plan-icon-wrap {
+      background: var(--orange-200);
+      color: var(--orange-600)
+    }
+
+    .plan-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: .3rem
+    }
+
+    .plan-frequency {
+      font-size: .85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem
+    }
+
+    .plan-price {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1.25rem
+    }
+
+    .plan-price small {
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--text-muted)
+    }
+
+    .plan-features {
+      text-align: left;
+      margin-bottom: 1.5rem
+    }
+
+    .plan-features li {
+      padding: .45rem 0;
+      font-size: .88rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      border-bottom: 1px solid var(--gray-50)
+    }
+
+    .plan-features li i {
+      color: var(--green-600);
+      font-size: .8rem
+    }
+
+    .plan-card .btn {
+      width: 100%;
+      justify-content: center
+    }
+
+    .plan-reassurance {
+      text-align: center;
+      background: linear-gradient(135deg, var(--green-100), var(--cream-200));
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap
+    }
+
+    .reassurance-item {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      font-weight: 600;
+      font-size: .92rem
+    }
+
+    .reassurance-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm)
+    }
+
+    /* ═══════════════════════════════════════════════
+   DONATE A BOX
+   ═══════════════════════════════════════════════ */
+    #donate {
+      padding: 5rem 0;
+      background: linear-gradient(160deg, var(--orange-200) 0%, var(--cream-100) 40%, var(--green-200) 100%);
+      position: relative;
+      overflow: hidden
+    }
+
+    #donate::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(231, 111, 81, .08), transparent 60%);
+      border-radius: 50%
+    }
+
+    .donate-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center
+    }
+
+    .donate-content h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      margin-bottom: 1.25rem
+    }
+
+    .donate-content h2 span {
+      background: linear-gradient(135deg, var(--secondary), var(--orange-500));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
+    .donate-content p {
+      color: var(--text-light);
+      font-size: 1.02rem;
+      margin-bottom: 1.5rem
+    }
+
+    .donate-stats {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem
+    }
+
+    .donate-stat {
+      text-align: center
+    }
+
+    .donate-stat .number {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary)
+    }
+
+    .donate-stat .label {
+      font-size: .8rem;
+      color: var(--text-muted)
+    }
+
+    .donate-form-card {
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      padding: 2rem;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid rgba(255, 255, 255, .5)
+    }
+
+    .donate-form-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.25rem;
+      text-align: center
+    }
+
+    .donate-amounts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .75rem;
+      margin-bottom: 1.5rem
+    }
+
+    .donate-amount {
+      padding: 1rem;
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      cursor: pointer;
+      transition: all .2s;
+      background: var(--white)
+    }
+
+    .donate-amount:hover {
+      border-color: var(--orange-400);
+      background: var(--orange-200)
+    }
+
+    .donate-amount.selected {
+      border-color: var(--secondary);
+      background: var(--orange-200)
+    }
+
+    .donate-amount-value {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--secondary)
+    }
+
+    .donate-amount-label {
+      font-size: .75rem;
+      color: var(--text-muted);
+      margin-top: .2rem
+    }
+
+    .donate-custom {
+      display: flex;
+      gap: .75rem;
+      margin-bottom: 1.25rem
+    }
+
+    .donate-custom input {
+      flex: 1;
+      padding: .75rem 1rem;
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color .15s
+    }
+
+    .donate-custom input:focus {
+      border-color: var(--primary)
+    }
+
+    .donate-impact-note {
+      background: var(--green-100);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .88rem;
+      color: var(--primary);
+      font-weight: 500
+    }
+
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--gray-100)
+    }
+
+    .trust-badge-item {
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      font-size: .78rem;
+      color: var(--text-muted)
+    }
+
+    .trust-badge-item i {
+      color: var(--green-600)
+    }
+
+    /* ═══════════════════════════════════════════════
+   ABOUT US
+   ═══════════════════════════════════════════════ */
+    #about-us {
+      padding: 5rem 0;
+      background: var(--white);
+      position: relative;
+      overflow: hidden
+    }
+
+    #about-particle-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0
+    }
+
+    #about-us .container {
+      position: relative;
+      z-index: 1
+    }
+
+    .about-hero {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 3rem
+    }
+
+    .about-hero .mission-statement {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1.5;
+      padding: 2rem 2.5rem;
+      background: linear-gradient(135deg, var(--green-100), var(--cream-200));
+      border-radius: var(--radius-2xl);
+      position: relative;
+      border: 1px solid var(--green-200)
+    }
+
+    .about-hero .mission-statement::before {
+      content: '"';
+      font-size: 4rem;
+      color: var(--green-400);
+      position: absolute;
+      top: 5px;
+      left: 20px;
+      font-family: Georgia, serif;
+      line-height: 1
+    }
+
+    .about-values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem
+    }
+
+    .about-value {
+      text-align: center;
+      padding: 2rem;
+      background: var(--cream-100);
+      border-radius: var(--radius-xl);
+      transition: all .4s var(--ease-out);
+      border: 1px solid var(--gray-100);
+      transform-style: preserve-3d
+    }
+
+    .about-value:hover {
+      box-shadow: var(--shadow-md)
+    }
+
+    .about-value-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem
+    }
+
+    .about-value:nth-child(1) .about-value-icon {
+      background: linear-gradient(135deg, var(--green-200), var(--green-300));
+      color: var(--green-800)
+    }
+
+    .about-value:nth-child(2) .about-value-icon {
+      background: linear-gradient(135deg, var(--orange-200), var(--orange-300));
+      color: var(--orange-600)
+    }
+
+    .about-value:nth-child(3) .about-value-icon {
+      background: linear-gradient(135deg, #DBEAFE, #BFDBFE);
+      color: #1E40AF
+    }
+
+    .about-value h3 {
+      font-size: 1.1rem;
+      margin-bottom: .5rem
+    }
+
+    .about-value p {
+      font-size: .9rem;
+      color: var(--text-light)
+    }
+
+    .about-story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center
+    }
+
+    .about-story-visual {
+      aspect-ratio: 4/3;
+      border-radius: var(--radius-2xl);
+      position: relative;
+      overflow: hidden
+    }
+
+    .about-story-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .about-story-content h2 {
+      font-size: 1.75rem;
+      margin-bottom: 1.25rem
+    }
+
+    .about-story-content p {
+      color: var(--text-light);
+      margin-bottom: .75rem;
+      font-size: 1.02rem
+    }
+
+    /* ═══════════════════════════════════════════════
+   CONTACT & SUPPORT
+   ═══════════════════════════════════════════════ */
+    #contact-support {
+      padding: 5rem 0;
+      background: var(--cream-100)
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2.5rem
+    }
+
+    .contact-channels {
+      display: grid;
+      gap: .75rem
+    }
+
+    .contact-channel {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      transition: all .3s;
+      cursor: pointer;
+      border: 1px solid var(--gray-100)
+    }
+
+    .contact-channel:hover {
+      transform: translateX(4px);
+      border-color: var(--green-400);
+      box-shadow: var(--shadow-sm)
+    }
+
+    .contact-channel-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0
+    }
+
+    .channel-chat .contact-channel-icon {
+      background: var(--green-200);
+      color: var(--green-800)
+    }
+
+    .channel-whatsapp .contact-channel-icon {
+      background: #D1FAE5;
+      color: #166534
+    }
+
+    .channel-email .contact-channel-icon {
+      background: #DBEAFE;
+      color: #1E40AF
+    }
+
+    .channel-phone .contact-channel-icon {
+      background: var(--orange-200);
+      color: var(--orange-600)
+    }
+
+    .contact-channel-text h4 {
+      font-size: .95rem;
+      margin-bottom: .1rem
+    }
+
+    .contact-channel-text p {
+      font-size: .82rem;
+      color: var(--text-muted)
+    }
+
+    .faq-section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.25rem
+    }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      margin-bottom: .75rem;
+      border: 1px solid var(--gray-100);
+      overflow: hidden;
+      transition: border-color .2s
+    }
+
+    .faq-item.open {
+      border-color: var(--green-400)
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 1.1rem 1.25rem;
+      background: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: .93rem;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left
+    }
+
+    .faq-question i {
+      transition: transform .3s;
+      color: var(--text-muted)
+    }
+
+    .faq-item.open .faq-question i {
+      transform: rotate(180deg);
+      color: var(--primary)
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s var(--ease-out)
+    }
+
+    .faq-answer-inner {
+      padding: 0 1.25rem 1.1rem;
+      font-size: .9rem;
+      color: var(--text-light);
+      line-height: 1.7
+    }
+
+    /* ═══════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════ */
+    .footer {
+      background: var(--green-900);
+      color: var(--green-300);
+      padding: 4rem 0 0
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, .1)
+    }
+
+    .footer-brand .logo {
+      color: white;
+      margin-bottom: .75rem
+    }
+
+    .footer-brand .logo-icon {
+      background: linear-gradient(135deg, var(--green-600), var(--green-400))
+    }
+
+    .footer-brand p {
+      font-size: .9rem;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+      max-width: 320px
+    }
+
+    .footer-social {
+      display: flex;
+      gap: .5rem
+    }
+
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, .08);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--green-300);
+      transition: all .2s
+    }
+
+    .footer-social a:hover {
+      background: var(--green-600);
+      color: white;
+      transform: translateY(-2px)
+    }
+
+    .footer-column h4 {
+      color: white;
+      font-size: .88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 1rem
+    }
+
+    .footer-column a {
+      display: block;
+      padding: .3rem 0;
+      font-size: .86rem;
+      color: var(--green-400);
+      transition: all .2s
+    }
+
+    .footer-column a:hover {
+      color: white;
+      transform: translateX(3px)
+    }
+
+    .footer-bottom {
+      padding: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .82rem;
+      color: var(--green-400);
+      opacity: .8
+    }
+
+    /* ═══════════════════════════════════════════════
+   TOAST & CART
+   ═══════════════════════════════════════════════ */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--green-900);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      font-size: .92rem;
+      font-weight: 500;
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all .4s var(--ease-spring)
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1
+    }
+
+    .toast-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--green-600);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .chatbot-launcher {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-700), var(--green-500));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 40px rgba(27, 67, 50, .25);
+      z-index: 2105;
+      cursor: pointer;
+      transition: transform .25s var(--ease-spring), box-shadow .25s ease;
+    }
+
+    .chatbot-launcher:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 20px 48px rgba(27, 67, 50, .3)
+    }
+
+    .chatbot-launcher i {
+      font-size: 1.35rem;
+      position: relative;
+      z-index: 1
+    }
+
+    .chatbot-launcher::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .22)
+    }
+
+    .chatbot-launcher::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background: rgba(82, 183, 136, .18);
+      animation: chatbotPulse 2.4s ease-out infinite
+    }
+
+    .chatbot-panel {
+      position: fixed;
+      right: 30px;
+      bottom: 108px;
+      width: min(380px, calc(100vw - 24px));
+      height: 560px;
+      max-height: calc(100vh - 140px);
+      background: rgba(255, 253, 247, .98);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(82, 183, 136, .18);
+      border-radius: 26px;
+      box-shadow: 0 30px 70px rgba(27, 67, 50, .18);
+      z-index: 2104;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(22px) scale(.96);
+      pointer-events: none;
+      transition: opacity .28s ease, transform .28s var(--ease-spring)
+    }
+
+    .chatbot-panel.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto
+    }
+
+    .chatbot-header {
+      background: linear-gradient(135deg, var(--green-900), var(--green-700));
+      color: white;
+      padding: 1rem 1rem .95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem
+    }
+
+    .chatbot-brand {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      min-width: 0
+    }
+
+    .chatbot-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .chatbot-brand h3 {
+      font-size: 1rem;
+      color: white;
+      margin-bottom: .1rem
+    }
+
+    .chatbot-brand p {
+      font-size: .77rem;
+      color: rgba(255, 255, 255, .78)
+    }
+
+    .chatbot-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .12);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s ease
+    }
+
+    .chatbot-close:hover {
+      background: rgba(255, 255, 255, .22)
+    }
+
+    .chatbot-body {
+      flex: 1;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: .85rem;
+      overflow: hidden;
+      min-height: 0
+    }
+
+    .chatbot-hint {
+      font-size: .78rem;
+      color: var(--text-muted);
+      background: var(--green-100);
+      border-radius: var(--radius-md);
+      padding: .7rem .85rem;
+      border: 1px solid rgba(82, 183, 136, .12);
+      flex-shrink: 0
+    }
+
+    .chatbot-messages {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: .15rem
+    }
+
+    .chat-message {
+      max-width: 84%;
+      padding: .85rem .95rem;
+      border-radius: 18px;
+      line-height: 1.55;
+      font-size: .9rem;
+      box-shadow: var(--shadow-sm);
+      white-space: pre-wrap
+    }
+
+    .chat-message.bot {
+      background: white;
+      color: var(--text);
+      border-top-left-radius: 6px;
+      border: 1px solid var(--gray-100)
+    }
+
+    .chat-message.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--green-700), var(--green-600));
+      color: white;
+      border-top-right-radius: 6px
+    }
+
+    .chatbot-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      flex-shrink: 0
+    }
+
+    .chatbot-suggestion {
+      border: 1px solid var(--green-200);
+      background: white;
+      color: var(--green-800);
+      border-radius: 999px;
+      padding: .45rem .8rem;
+      font-size: .78rem;
+      font-weight: 600;
+      transition: all .2s ease
+    }
+
+    .chatbot-suggestion:hover {
+      background: var(--green-100);
+      border-color: var(--green-400)
+    }
+
+    .chatbot-footer {
+      padding: .9rem;
+      border-top: 1px solid rgba(82, 183, 136, .12);
+      background: rgba(255, 255, 255, .75)
+    }
+
+    .chatbot-input-row {
+      display: flex;
+      gap: .55rem;
+      align-items: center
+    }
+
+    .chatbot-input {
+      flex: 1;
+      height: 46px;
+      border: 1px solid var(--gray-200);
+      border-radius: 999px;
+      padding: 0 1rem;
+      font: inherit;
+      background: white;
+      color: var(--text)
+    }
+
+    .chatbot-input:focus {
+      outline: none;
+      border-color: var(--green-400);
+      box-shadow: 0 0 0 4px rgba(82, 183, 136, .12)
+    }
+
+    .chatbot-send {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--green-700);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 22px rgba(45, 106, 79, .25)
+    }
+
+    .chatbot-send:hover {
+      background: var(--green-800)
+    }
+
+    .chatbot-typing {
+      display: inline-flex;
+      align-items: center;
+      gap: .28rem;
+      padding: .75rem .9rem;
+      background: white;
+      border: 1px solid var(--gray-100);
+      border-radius: 18px;
+      width: fit-content;
+      box-shadow: var(--shadow-sm)
+    }
+
+    .chatbot-typing span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-600);
+      animation: typingBounce 1.2s infinite ease-in-out
+    }
+
+    .chatbot-typing span:nth-child(2) {
+      animation-delay: .15s
+    }
+
+    .chatbot-typing span:nth-child(3) {
+      animation-delay: .3s
+    }
+
+    @keyframes chatbotPulse {
+      0% {
+        transform: scale(.75);
+        opacity: .7
+      }
+
+      70% {
+        transform: scale(1.15);
+        opacity: 0
+      }
+
+      100% {
+        transform: scale(1.15);
+        opacity: 0
+      }
+    }
+
+    @keyframes typingBounce {
+
+      0%,
+      80%,
+      100% {
+        transform: translateY(0);
+        opacity: .55
+      }
+
+      40% {
+        transform: translateY(-4px);
+        opacity: 1
+      }
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 253, 247, .98);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      padding: 1.5rem;
+      flex-direction: column;
+      overflow-y: auto
+    }
+
+    .mobile-nav.open {
+      display: flex
+    }
+
+    .mobile-nav a {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--text);
+      border-radius: var(--radius-md);
+      transition: background .15s
+    }
+
+    .mobile-nav a:hover {
+      background: var(--green-100);
+      color: var(--primary)
+    }
+
+    .mobile-nav a i {
+      width: 24px;
+      text-align: center;
+      color: var(--green-600)
+    }
+
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      bottom: 0;
+      width: 400px;
+      max-width: 90vw;
+      background: var(--white);
+      box-shadow: -10px 0 40px rgba(0, 0, 0, .15);
+      z-index: 2000;
+      transition: right .4s var(--ease-out);
+      display: flex;
+      flex-direction: column
+    }
+
+    .cart-sidebar.open {
+      right: 0
+    }
+
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .4);
+      z-index: 1999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s
+    }
+
+    .cart-overlay.open {
+      opacity: 1;
+      pointer-events: all
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--gray-100)
+    }
+
+    .cart-header h3 {
+      font-size: 1.1rem
+    }
+
+    .cart-close {
+      width: 36px;
+      height: 36px;
+      background: var(--gray-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--text-light);
+      transition: all .15s
+    }
+
+    .cart-close:hover {
+      background: var(--gray-200)
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 3rem 0;
+      color: var(--text-muted)
+    }
+
+    .cart-empty i {
+      font-size: 3rem;
+      margin-bottom: .75rem;
+      color: var(--gray-300)
+    }
+
+    .cart-item {
+      display: flex;
+      gap: .75rem;
+      padding: .75rem 0;
+      border-bottom: 1px solid var(--gray-100)
+    }
+
+    .cart-item-emoji {
+      width: 50px;
+      height: 50px;
+      background: var(--green-100);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0
+    }
+
+    .cart-item-info {
+      flex: 1
+    }
+
+    .cart-item-name {
+      font-weight: 600;
+      font-size: .88rem
+    }
+
+    .cart-item-price {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: .88rem
+    }
+
+    .cart-item-remove {
+      background: none;
+      color: var(--gray-400);
+      font-size: .9rem;
+      padding: .3rem;
+      transition: color .15s
+    }
+
+    .cart-item-remove:hover {
+      color: var(--orange-700)
+    }
+
+    .cart-footer {
+      padding: 1.5rem;
+      border-top: 1px solid var(--gray-100)
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-family: var(--font-display)
+    }
+
+    .cart-total-label {
+      font-size: 1rem;
+      font-weight: 600
+    }
+
+    .cart-total-amount {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary)
+    }
+
+    .cart-footer .btn {
+      width: 100%;
+      justify-content: center
+    }
+
+    /* ═══════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════ */
+    @media(max-width:1024px) {
+      .nav-links {
+        display: none
+      }
+
+      .mobile-toggle {
+        display: flex
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr
+      }
+
+      .hero-visual {
+        display: none
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .farmer-section-layout {
+        grid-template-columns: 1fr
+      }
+
+      .about-story {
+        grid-template-columns: 1fr
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .sdg-banner {
+        flex-direction: column;
+        text-align: center
+      }
+
+      .unique-pillars {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:768px) {
+      :root {
+        --header-height: 64px
+      }
+
+      .container {
+        padding: 0 1rem
+      }
+
+      .hero h1 {
+        font-size: 2rem
+      }
+
+      .hero-buttons {
+        flex-direction: column
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+        justify-content: center
+      }
+
+      .intro-grid,
+      .donate-layout {
+        grid-template-columns: 1fr
+      }
+
+      .intro-features,
+      .why-cards,
+      .about-values,
+      .plans-grid,
+      .impact-grid,
+      .stats-grid,
+      .unique-pillars {
+        grid-template-columns: 1fr
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr
+      }
+
+      .plan-card.featured {
+        transform: none
+      }
+
+      .plan-card.featured:hover {
+        transform: translateY(-4px)
+      }
+
+      .quiz-options {
+        grid-template-columns: 1fr
+      }
+
+      .donate-amounts {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .farmer-cards {
+        grid-template-columns: 1fr
+      }
+
+      .qr-section {
+        flex-direction: column;
+        text-align: center
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: .5rem;
+        text-align: center
+      }
+
+      .plan-reassurance {
+        flex-direction: column;
+        text-align: center
+      }
+
+      .tracker-step-label {
+        font-size: .63rem
+      }
+
+      .loyalty-badge,
+      .lang-switcher {
+        display: none
+      }
+
+      .cursor-dot,
+      .cursor-ring {
+        display: none !important
+      }
+
+      .donate-stats {
+        flex-wrap: wrap;
+        gap: 1rem
+      }
+
+        .chatbot-launcher {
+          right: 14px;
+          bottom: 14px;
+          width: 58px;
+          height: 58px
+        }
+
+        .chatbot-panel {
+          right: 12px;
+          left: 12px;
+          width: auto;
+          height: 68vh;
+          bottom: 86px
+        }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════ LOADING SCREEN ═══════ -->
+  <div class="loader-screen" id="loader-screen">
+    <div class="loader-logo">
+      <div class="loader-logo-icon"><i class="fas fa-seedling"></i></div>
+      <div class="loader-logo-text">NutriBox</div>
+    </div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill"></div>
+    </div>
+    <div class="loader-tagline">Healthy Food Within Everyone's Reach</div>
+  </div>
+
+  <!-- ═══════ CUSTOM CURSOR ═══════ -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- ═══════ TOP BAR ═══════ -->
+  <div class="top-bar">
+    <i class="fas fa-seedling"></i> <strong>Free Delivery</strong> on your first NutriBox order — Use code
+    <strong>HEALTHYFIRST</strong>
+  </div>
+
+  <!-- ═══════ HEADER ═══════ -->
+  <header class="header" id="main-header">
+    <div class="header-inner">
+      <a href="#home" class="logo">
+        <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+        NutriBox
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#nutrition-boxes">Nutrition Boxes</a>
+        <a href="#personalized-nutrition">Get Matched</a>
+        <a href="#farmer-marketplace">Farmers</a>
+        <a href="#impact-dashboard">Impact</a>
+        <a href="#subscription-plans">Subscribe</a>
+        <a href="#donate">Donate</a>
+        <a href="#about-us">About</a>
+        <a href="#contact-support">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switcher">
+          <i class="fas fa-globe"></i>
+          <select id="lang-select" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="hi">हिंदी</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </div>
+        <div class="loyalty-badge" title="Your Loyalty Points"><i class="fas fa-star"></i> 250 pts</div>
+        <button class="cart-btn" id="cart-toggle" aria-label="Shopping Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="mobile-toggle" id="mobile-toggle"
+          aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#home" onclick="closeMobileNav()"><i class="fas fa-home"></i> Home</a>
+    <a href="#nutrition-boxes" onclick="closeMobileNav()"><i class="fas fa-box-open"></i> Nutrition Boxes</a>
+    <a href="#personalized-nutrition" onclick="closeMobileNav()"><i class="fas fa-magic"></i> Get Matched</a>
+    <a href="#farmer-marketplace" onclick="closeMobileNav()"><i class="fas fa-tractor"></i> Farmers</a>
+    <a href="#impact-dashboard" onclick="closeMobileNav()"><i class="fas fa-chart-line"></i> Impact</a>
+    <a href="#subscription-plans" onclick="closeMobileNav()"><i class="fas fa-sync-alt"></i> Subscribe</a>
+    <a href="#donate" onclick="closeMobileNav()"><i class="fas fa-heart"></i> Donate</a>
+    <a href="#about-us" onclick="closeMobileNav()"><i class="fas fa-info-circle"></i> About</a>
+    <a href="#contact-support" onclick="closeMobileNav()"><i class="fas fa-headset"></i> Contact</a>
+  </div>
+
+  <!-- Cart Overlay & Sidebar -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-bag"></i> Your Cart</h3>
+      <button class="cart-close" id="cart-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-body" id="cart-body">
+      <div class="cart-empty" id="cart-empty">
+        <i class="fas fa-shopping-basket"></i>
+        <p>Your cart is empty</p>
+        <p style="font-size:.82rem;margin-top:.5rem;">Browse our nutrition boxes to get started!</p>
+      </div>
+      <div id="cart-items"></div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-amount" id="cart-total">₹0</span>
+      </div>
+      <button class="btn btn-primary" onclick="showToast('🎉 Checkout successful! Your NutriBox is on its way.')"><i
+          class="fas fa-lock"></i> Secure Checkout</button>
+      <div class="trust-badges">
+        <span class="trust-badge-item"><i class="fas fa-shield-alt"></i> SSL Secured</span>
+        <span class="trust-badge-item"><i class="fas fa-credit-card"></i> UPI / Cards</span>
+        <span class="trust-badge-item"><i class="fas fa-undo"></i> Easy Returns</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+     HERO SECTION — 3D ENHANCED
+     ═══════════════════════════════════════════════════════════ -->
+  <section id="home">
+    <div class="hero">
+      <canvas id="hero-canvas"></canvas>
+      <canvas id="particle-canvas"></canvas>
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-leaf"></i> Supporting UN SDG 2 — Zero Hunger</div>
+            <h1>Healthy Food Within <span>Everyone's Reach</span></h1>
+            <p class="hero-desc">Curated nutrition boxes delivered to your door — affordable, wholesome, and sourced
+              directly from local farmers. Nourish your family while feeding the mission.</p>
+            <div class="hero-buttons">
+              <a href="#nutrition-boxes" class="btn btn-primary"><i class="fas fa-box-open"></i> Shop Nutrition
+                Boxes</a>
+              <a href="#personalized-nutrition" class="btn btn-secondary"><i class="fas fa-clipboard-check"></i> Check
+                Eligibility</a>
+              <a href="#farmer-marketplace" class="btn btn-outline"><i class="fas fa-handshake"></i> Become a
+                Partner</a>
+            </div>
+            <div class="hero-trust">
+              <div class="hero-trust-item"><i class="fas fa-check-circle"></i> 10,000+ families served</div>
+              <div class="hero-trust-item"><i class="fas fa-check-circle"></i> 100% natural ingredients</div>
+              <div class="hero-trust-item"><i class="fas fa-check-circle"></i> Farm-to-table freshness</div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-3d-card" id="hero-tilt-card">
+              <div class="hero-3d-inner" id="hero-tilt-inner">
+                <div class="hero-3d-face" style="padding:0;overflow:hidden">
+                  <img src="images/hero.png" alt="NutriBox filled with fresh groceries"
+                    style="width:100%;height:100%;object-fit:cover">
+                </div>
+              </div>
+              <div class="hero-float-card card-1">
+                <div class="float-icon green"><i class="fas fa-truck"></i></div>
+                <div>
+                  <div style="font-size:.78rem;color:var(--text-muted)">Next delivery</div>
+                  <div style="font-weight:700;color:var(--primary)">Tomorrow, 9 AM</div>
+                </div>
+              </div>
+              <div class="hero-float-card card-2">
+                <div class="float-icon orange"><i class="fas fa-heart"></i></div>
+                <div>
+                  <div style="font-size:.78rem;color:var(--text-muted)">Meals donated</div>
+                  <div style="font-weight:700;color:var(--secondary)">1,247 this month</div>
+                </div>
+              </div>
+              <div class="hero-float-card card-3">
+                <div class="float-icon yellow"><i class="fas fa-star"></i></div>
+                <div>
+                  <div style="font-size:.78rem;color:var(--text-muted)">Customer rating</div>
+                  <div style="font-weight:700;color:#92400E">4.9 ★★★★★</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ INTRO ═══════ -->
+  <section class="intro-section">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-visual reveal-left">
+          <div class="intro-img-placeholder">
+            <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=600&h=450&fit=crop"
+              alt="Fresh colorful vegetables on wooden table">
+          </div>
+          <div class="intro-stat-card">
+            <div class="number">98%</div>
+            <div class="label">Customer Satisfaction</div>
+          </div>
+        </div>
+        <div class="intro-content reveal-right d2">
+          <div class="section-label"><i class="fas fa-seedling"></i> About NutriBox</div>
+          <h2>Nutrition shouldn't be a luxury. We're making it a right.</h2>
+          <p>NutriBox bridges the gap between India's local farmers and families who need affordable, nutritious food.
+            Every box we deliver fights hunger, supports fair farming, and nourishes communities — one meal at a time.
+          </p>
+          <p>We source directly from small-scale farmers at fair prices, cut out middlemen, and pass the savings on to
+            you. The result? Fresh, wholesome food at prices that don't break your budget.</p>
+          <div class="intro-features">
+            <div class="intro-feature"><i class="fas fa-leaf"></i><span>100% Natural Ingredients</span></div>
+            <div class="intro-feature"><i class="fas fa-hand-holding-heart"></i><span>Fair-Price Farmer Support</span>
+            </div>
+            <div class="intro-feature"><i class="fas fa-truck"></i><span>Doorstep Delivery</span></div>
+            <div class="intro-feature"><i class="fas fa-shield-alt"></i><span>Quality Guaranteed</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ WHY HEALTHY EATING ═══════ -->
+  <section class="why-section">
+    <div class="container text-center">
+      <div class="section-label reveal"><i class="fas fa-heartbeat"></i> Why It Matters</div>
+      <h2 class="section-title reveal">Why Healthy Eating Changes Everything</h2>
+      <p class="section-subtitle reveal">Good nutrition is the foundation of a thriving life — it fuels minds, bodies,
+        and entire communities.</p>
+      <div class="why-cards">
+        <div class="why-card tilt-card reveal-scale d1">
+          <div class="why-card-icon"><i class="fas fa-brain"></i></div>
+          <h3>Sharper Minds</h3>
+          <p>Proper nutrition improves cognitive function, concentration, and academic performance — especially critical
+            for growing children and students.</p>
+        </div>
+        <div class="why-card tilt-card reveal-scale d2">
+          <div class="why-card-icon"><i class="fas fa-dumbbell"></i></div>
+          <h3>Stronger Bodies</h3>
+          <p>Balanced meals packed with essential nutrients build immunity, support physical growth, and reduce the risk
+            of chronic diseases in every age group.</p>
+        </div>
+        <div class="why-card tilt-card reveal-scale d3">
+          <div class="why-card-icon"><i class="fas fa-globe-americas"></i></div>
+          <h3>Healthier Communities</h3>
+          <p>When families eat well, communities thrive. Reduced healthcare costs, higher productivity, and stronger
+            local economies all start with nutrition.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+     ★ WHY THIS IS UNIQUE — NEW SECTION
+     ═══════════════════════════════════════════════════════════ -->
+  <section class="unique-section" id="why-unique">
+    <div class="container text-center">
+      <div class="section-label reveal"><i class="fas fa-gem"></i> Our Differentiator</div>
+      <h2 class="section-title reveal">Why This Is Unique?</h2>
+      <p class="section-subtitle reveal">NutriBox isn't just another grocery delivery — it's a complete nutrition
+        ecosystem designed around impact.</p>
+
+      <div class="unique-pillars">
+        <div class="unique-pillar tilt-card reveal-scale d1">
+          <div class="unique-pillar-icon"><i class="fas fa-box-open"></i></div>
+          <h3>Affordable Meal Kits</h3>
+          <p>Nutritionist-designed boxes starting at just ₹299 — making healthy eating accessible to every budget, not
+            just the privileged few.</p>
+        </div>
+        <div class="unique-pillar tilt-card reveal-scale d2">
+          <div class="unique-pillar-icon"><i class="fas fa-brain"></i></div>
+          <h3>Personalized Nutrition</h3>
+          <p>AI-powered recommendation engine matches you with the perfect box based on your age, family size, budget,
+            and health goals.</p>
+        </div>
+        <div class="unique-pillar tilt-card reveal-scale d3">
+          <div class="unique-pillar-icon"><i class="fas fa-tractor"></i></div>
+          <h3>Direct Farmer Sourcing</h3>
+          <p>We buy directly from 500+ verified local farmers at 20% above market price — no middlemen, full
+            traceability via QR codes.</p>
+        </div>
+        <div class="unique-pillar tilt-card reveal-scale d4">
+          <div class="unique-pillar-icon"><i class="fas fa-hand-holding-heart"></i></div>
+          <h3>Social Impact</h3>
+          <p>Every purchase funds donated boxes for low-income families. 3,200+ boxes donated and counting — directly
+            supporting SDG 2.</p>
+        </div>
+      </div>
+
+      <div class="unique-summary reveal">
+        <p>"Unlike a regular grocery website, <strong>NutriBox combines affordable meal kits, personalized nutrition,
+            direct farmer sourcing, and social impact.</strong> Every purchase helps support local farmers while making
+          nutritious food accessible to families in need, directly contributing to <strong>SDG 2: Zero Hunger.</strong>"
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ NUTRITION BOXES ═══════ -->
+  <section id="nutrition-boxes">
+    <div class="container text-center">
+      <div class="section-label reveal"><i class="fas fa-box-open"></i> Our Boxes</div>
+      <h2 class="section-title reveal">Curated Nutrition Boxes</h2>
+      <p class="section-subtitle reveal">Designed by nutritionists, loved by families. Choose the box that fits your
+        life — every ingredient hand-picked for maximum nourishment.</p>
+      <div class="products-grid">
+        <div class="product-card tilt-card reveal-scale d1">
+          <div class="product-card-badge">Most Popular</div>
+          <div class="product-card-image"><img src="images/family-box.png" alt="Basic Family Box with groceries"></div>
+          <div class="product-card-body">
+            <div class="product-card-audience">For Families</div>
+            <div class="product-card-name">Basic Family Box</div>
+            <div class="product-card-price">₹499 <small>/box</small></div>
+            <div class="product-card-meta">
+              <span class="product-meta-item"><i class="fas fa-utensils"></i> 12 meals</span>
+              <span class="product-meta-item"><i class="fas fa-fire"></i> 2200 kcal/meal</span>
+            </div>
+            <div class="product-card-ingredients"><strong>Includes</strong>Rice, Dal, Seasonal Vegetables, Cooking Oil,
+              Wheat Flour, Spice Mix, Onions, Potatoes</div>
+            <div class="product-card-actions">
+              <button class="btn btn-primary" onclick="addToCart('Basic Family Box',499,'fa-users')">Choose This
+                Box</button>
+              <button class="btn btn-icon" title="Add to wishlist"><i class="far fa-heart"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card tilt-card reveal-scale d2">
+          <div class="product-card-badge" style="background:var(--green-600)">Budget Friendly</div>
+          <div class="product-card-image"><img src="images/student-box.png" alt="Student Box with healthy snacks"></div>
+          <div class="product-card-body">
+            <div class="product-card-audience">For Students</div>
+            <div class="product-card-name">Student Box</div>
+            <div class="product-card-price">₹299 <small>/box</small></div>
+            <div class="product-card-meta">
+              <span class="product-meta-item"><i class="fas fa-utensils"></i> 8 meals</span>
+              <span class="product-meta-item"><i class="fas fa-fire"></i> 1800 kcal/meal</span>
+            </div>
+            <div class="product-card-ingredients"><strong>Includes</strong>Instant Oats, Peanut Butter, Eggs, Bananas,
+              Bread, Milk Powder, Trail Mix, Seasonal Fruit</div>
+            <div class="product-card-actions">
+              <button class="btn btn-primary" onclick="addToCart('Student Box',299,'fa-graduation-cap')">Choose This
+                Box</button>
+              <button class="btn btn-icon" title="Add to wishlist"><i class="far fa-heart"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card tilt-card reveal-scale d3">
+          <div class="product-card-image"><img src="images/kids-box.png"
+              alt="Kids Nutrition Box with fruits and snacks"></div>
+          <div class="product-card-body">
+            <div class="product-card-audience">For Children</div>
+            <div class="product-card-name">Kids Nutrition Box</div>
+            <div class="product-card-price">₹399 <small>/box</small></div>
+            <div class="product-card-meta">
+              <span class="product-meta-item"><i class="fas fa-utensils"></i> 10 meals</span>
+              <span class="product-meta-item"><i class="fas fa-fire"></i> 1500 kcal/meal</span>
+            </div>
+            <div class="product-card-ingredients"><strong>Includes</strong>Ragi Porridge, Millet Cookies, Fresh Fruits,
+              Paneer, Honey, Nuts, Veggie Pasta, Juice Packs</div>
+            <div class="product-card-actions">
+              <button class="btn btn-primary" onclick="addToCart('Kids Nutrition Box',399,'fa-child')">Choose This
+                Box</button>
+              <button class="btn btn-icon" title="Add to wishlist"><i class="far fa-heart"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card tilt-card reveal-scale d4">
+          <div class="product-card-image"><img src="images/senior-box.png" alt="Senior Citizen Box with wholesome food">
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-audience">For Seniors</div>
+            <div class="product-card-name">Senior Citizen Box</div>
+            <div class="product-card-price">₹449 <small>/box</small></div>
+            <div class="product-card-meta">
+              <span class="product-meta-item"><i class="fas fa-utensils"></i> 10 meals</span>
+              <span class="product-meta-item"><i class="fas fa-fire"></i> 1600 kcal/meal</span>
+            </div>
+            <div class="product-card-ingredients"><strong>Includes</strong>Whole Grains, Low-Sodium Dal, Green
+              Vegetables, Flaxseeds, Turmeric Milk Mix, Khichdi Kit, Dry Fruits</div>
+            <div class="product-card-actions">
+              <button class="btn btn-primary" onclick="addToCart('Senior Citizen Box',449,'fa-user-shield')">Choose This
+                Box</button>
+              <button class="btn btn-icon" title="Add to wishlist"><i class="far fa-heart"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ TESTIMONIALS ═══════ -->
+  <section class="testimonials-section">
+    <div class="container text-center">
+      <div class="section-label reveal"><i class="fas fa-quote-right"></i> Testimonials</div>
+      <h2 class="section-title reveal">Loved by Families Across India</h2>
+      <p class="section-subtitle reveal">Real stories from real families who made the switch to healthier eating with
+        NutriBox.</p>
+      <div class="testimonials-track reveal" id="testimonials-track">
+        <div class="testimonial-card tilt-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"NutriBox has been a game-changer for our family. We get fresh, quality
+            ingredients delivered every week at a price that actually fits our budget. My kids love the meals!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">P</div>
+            <div>
+              <div class="testimonial-name">Priya Sharma</div>
+              <div class="testimonial-role">Mother of two, Delhi</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card tilt-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"As a college student on a tight budget, the Student Box is perfect. Healthy food
+            without the hassle of grocery shopping — and the peanut butter is amazing!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">R</div>
+            <div>
+              <div class="testimonial-name">Rahul Patel</div>
+              <div class="testimonial-role">Engineering Student, Pune</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card tilt-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I love that NutriBox supports local farmers. Knowing my purchase helps both my
+            family's health and a farmer's livelihood makes every meal feel meaningful."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">A</div>
+            <div>
+              <div class="testimonial-name">Anita Krishnan</div>
+              <div class="testimonial-role">Teacher, Chennai</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-controls">
+        <button class="testimonial-dot active" onclick="goToSlide(0)"></button>
+        <button class="testimonial-dot" onclick="goToSlide(1)"></button>
+        <button class="testimonial-dot" onclick="goToSlide(2)"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ IMPACT STATS BANNER ═══════ -->
+  <section class="impact-stats-section">
+    <div class="container text-center">
+      <div class="section-label reveal"><i class="fas fa-chart-bar"></i> Our Reach</div>
+      <h2 class="section-title reveal">Making a Difference, One Box at a Time</h2>
+      <p class="section-subtitle reveal">Every NutriBox sold creates a ripple of positive impact across communities.</p>
+      <div class="stats-grid">
+        <div class="stat-card reveal-scale d1">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <div class="stat-number"><span class="counter" data-target="10000">0</span>+</div>
+          <div class="stat-label">Families Served</div>
+        </div>
+        <div class="stat-card reveal-scale d2">
+          <div class="stat-icon"><i class="fas fa-utensils"></i></div>
+          <div class="stat-number"><span class="counter" data-target="50000">0</span>+</div>
+          <div class="stat-label">Meals Delivered</div>
+        </div>
+        <div class="stat-card reveal-scale d3">
+          <div class="stat-icon"><i class="fas fa-tractor"></i></div>
+          <div class="stat-number"><span class="counter" data-target="500">0</span>+</div>
+          <div class="stat-label">Farmers Supported</div>
+        </div>
+        <div class="stat-card reveal-scale d4">
+          <div class="stat-icon"><i class="fas fa-recycle"></i></div>
+          <div class="stat-number"><span class="counter" data-target="2500">0</span> kg</div>
+          <div class="stat-label">Food Waste Reduced</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ PERSONALIZED NUTRITION ═══════ -->
+  <section id="personalized-nutrition">
+    <div class="container text-center">
+      <div class="ai-badge reveal"><i class="fas fa-robot"></i> AI-Powered Recommendation</div>
+      <h2 class="section-title reveal">Find Your Perfect NutriBox</h2>
+      <p class="section-subtitle reveal">Answer 5 quick questions and our AI-powered engine will match you with the
+        ideal nutrition box for your needs.</p>
+      <div class="quiz-container reveal">
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="quiz-progress" style="width:20%"></div>
+        </div>
+        <!-- Step 1 -->
+        <div class="quiz-step active" id="quiz-step-1">
+          <div class="quiz-header">
+            <div class="quiz-step-indicator">Step 1 of 5</div>
+            <h3 class="quiz-question">What's your age group?</h3>
+          </div>
+          <div class="quiz-body">
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="selectOption(this,1,'under18')"><span class="quiz-option-icon"><i
+                    class="fas fa-child"></i></span>Under 18</div>
+              <div class="quiz-option" onclick="selectOption(this,1,'18-25')"><span class="quiz-option-icon"><i
+                    class="fas fa-graduation-cap"></i></span>18 – 25</div>
+              <div class="quiz-option" onclick="selectOption(this,1,'26-45')"><span class="quiz-option-icon"><i
+                    class="fas fa-briefcase"></i></span>26 – 45</div>
+              <div class="quiz-option" onclick="selectOption(this,1,'46+')"><span class="quiz-option-icon"><i
+                    class="fas fa-user-shield"></i></span>46 and above</div>
+            </div>
+          </div>
+          <div class="quiz-footer">
+            <div></div><button class="btn btn-primary" onclick="nextStep(2)" id="quiz-next-1" disabled>Next <i
+                class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="quiz-step" id="quiz-step-2">
+          <div class="quiz-header">
+            <div class="quiz-step-indicator">Step 2 of 5</div>
+            <h3 class="quiz-question">How many people are in your household?</h3>
+          </div>
+          <div class="quiz-body">
+            <div class="quiz-slider-group">
+              <div class="quiz-slider-value" id="family-size-display">3</div>
+              <input type="range" class="quiz-slider" min="1" max="8" value="3" id="family-size-slider"
+                oninput="updateSlider(this)">
+              <div class="quiz-slider-labels"><span>Just me</span><span>8+ members</span></div>
+            </div>
+          </div>
+          <div class="quiz-footer">
+            <button class="btn btn-outline" onclick="prevStep(1)"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" onclick="nextStep(3)">Next <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="quiz-step" id="quiz-step-3">
+          <div class="quiz-header">
+            <div class="quiz-step-indicator">Step 3 of 5</div>
+            <h3 class="quiz-question">What's your monthly food budget?</h3>
+          </div>
+          <div class="quiz-body">
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="selectOption(this,3,'low')"><span class="quiz-option-icon"><i
+                    class="fas fa-coins"></i></span>Under ₹2,000</div>
+              <div class="quiz-option" onclick="selectOption(this,3,'medium')"><span class="quiz-option-icon"><i
+                    class="fas fa-wallet"></i></span>₹2,000 – ₹5,000</div>
+              <div class="quiz-option" onclick="selectOption(this,3,'high')"><span class="quiz-option-icon"><i
+                    class="fas fa-money-bill-wave"></i></span>₹5,000 – ₹10,000</div>
+              <div class="quiz-option" onclick="selectOption(this,3,'premium')"><span class="quiz-option-icon"><i
+                    class="fas fa-gem"></i></span>₹10,000+</div>
+            </div>
+          </div>
+          <div class="quiz-footer">
+            <button class="btn btn-outline" onclick="prevStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" onclick="nextStep(4)" id="quiz-next-3" disabled>Next <i
+                class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="quiz-step" id="quiz-step-4">
+          <div class="quiz-header">
+            <div class="quiz-step-indicator">Step 4 of 5</div>
+            <h3 class="quiz-question">What's your dietary preference?</h3>
+          </div>
+          <div class="quiz-body">
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="selectOption(this,4,'veg')"><span class="quiz-option-icon"><i
+                    class="fas fa-leaf"></i></span>Vegetarian</div>
+              <div class="quiz-option" onclick="selectOption(this,4,'nonveg')"><span class="quiz-option-icon"><i
+                    class="fas fa-drumstick-bite"></i></span>Non-Vegetarian</div>
+              <div class="quiz-option" onclick="selectOption(this,4,'vegan')"><span class="quiz-option-icon"><i
+                    class="fas fa-seedling"></i></span>Vegan</div>
+              <div class="quiz-option" onclick="selectOption(this,4,'any')"><span class="quiz-option-icon"><i
+                    class="fas fa-utensils"></i></span>No Preference</div>
+            </div>
+          </div>
+          <div class="quiz-footer">
+            <button class="btn btn-outline" onclick="prevStep(3)"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" onclick="nextStep(5)" id="quiz-next-4" disabled>Next <i
+                class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+        <!-- Step 5 -->
+        <div class="quiz-step" id="quiz-step-5">
+          <div class="quiz-header">
+            <div class="quiz-step-indicator">Step 5 of 5</div>
+            <h3 class="quiz-question">What's your primary health goal?</h3>
+          </div>
+          <div class="quiz-body">
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="selectOption(this,5,'balanced')"><span class="quiz-option-icon"><i
+                    class="fas fa-balance-scale"></i></span>Balanced Diet</div>
+              <div class="quiz-option" onclick="selectOption(this,5,'immunity')"><span class="quiz-option-icon"><i
+                    class="fas fa-shield-virus"></i></span>Boost Immunity</div>
+              <div class="quiz-option" onclick="selectOption(this,5,'energy')"><span class="quiz-option-icon"><i
+                    class="fas fa-bolt"></i></span>More Energy</div>
+              <div class="quiz-option" onclick="selectOption(this,5,'growth')"><span class="quiz-option-icon"><i
+                    class="fas fa-chart-line"></i></span>Growth & Development</div>
+            </div>
+          </div>
+          <div class="quiz-footer">
+            <button class="btn btn-outline" onclick="prevStep(4)"><i class="fas fa-arrow-left"></i> Back</button>
+            <button class="btn btn-secondary" onclick="showResult()" id="quiz-next-5" disabled><i
+                class="fas fa-magic"></i> Get My Recommendation</button>
+          </div>
+        </div>
+        <!-- Result -->
+        <div class="quiz-result" id="quiz-result">
+          <div class="quiz-result-icon"><i class="fas fa-wand-magic-sparkles" style="color:white;font-size:1.8rem"></i>
+          </div>
+          <div class="ai-badge"><i class="fas fa-robot"></i> AI-Powered Match</div>
+          <h3>Based on your answers, we recommend:</h3>
+          <div class="quiz-result-box" id="result-box-name">Basic Family Box</div>
+          <p class="quiz-result-desc" id="result-box-desc">A wholesome mix of grains, proteins, and seasonal vegetables
+            — designed to keep your entire family nourished and happy.</p>
+          <div class="quiz-result-price" id="result-box-price">₹499/box</div>
+          <button class="btn btn-primary" id="result-add-btn" onclick="addResultToCart()"><i
+              class="fas fa-box-open"></i> Add to Cart</button>
+          <br><br>
+          <button class="btn btn-outline" onclick="resetQuiz()"><i class="fas fa-redo"></i> Retake Quiz</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FARMER MARKETPLACE ═══════ -->
+  <section id="farmer-marketplace">
+    <div class="container">
+      <div class="farmer-section-layout">
+        <div class="farmer-info reveal-left">
+          <div class="section-label"><i class="fas fa-tractor"></i> Farmer Marketplace</div>
+          <h2>Empowering Farmers, Nourishing Families</h2>
+          <p>Our marketplace connects local farmers directly with consumers, eliminating middlemen and ensuring fair
+            prices. Farmers register their produce, set fair rates, and receive timely payments — building sustainable
+            livelihoods while delivering fresh food to your table.</p>
+          <div class="farmer-benefits">
+            <div class="farmer-benefit">
+              <div class="farmer-benefit-icon"><i class="fas fa-rupee-sign"></i></div>
+              <div class="farmer-benefit-text">Fair-price purchasing — 20% above market rates</div>
+            </div>
+            <div class="farmer-benefit">
+              <div class="farmer-benefit-icon"><i class="fas fa-mobile-alt"></i></div>
+              <div class="farmer-benefit-text">Digital order & payment tracking dashboard</div>
+            </div>
+            <div class="farmer-benefit">
+              <div class="farmer-benefit-icon"><i class="fas fa-graduation-cap"></i></div>
+              <div class="farmer-benefit-text">Free agricultural training & resources</div>
+            </div>
+            <div class="farmer-benefit">
+              <div class="farmer-benefit-icon"><i class="fas fa-truck"></i></div>
+              <div class="farmer-benefit-text">NutriBox handles all logistics & delivery</div>
+            </div>
+          </div>
+          <div class="qr-section">
+            <div class="qr-code">
+              <div class="qr-code-pattern">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="qr-info">
+              <h4><i class="fas fa-qrcode"></i> Scan to View Source Farm</h4>
+              <p>Every NutriBox comes with a QR code. Scan it to see exactly which farm your food came from — full
+                transparency from seed to plate.</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-right d2">
+          <div class="farmer-cards">
+            <div class="farmer-card tilt-card">
+              <div class="farmer-card-photo"><img
+                  src="images/farmer-rajesh.jpg"
+                  alt="Farmer Rajesh Kumar"><span class="farmer-verified"><i class="fas fa-check"></i> Verified</span>
+              </div>
+              <div class="farmer-card-body">
+                <div class="farmer-card-name">Rajesh Kumar</div>
+                <div class="farmer-card-location"><i class="fas fa-map-marker-alt"></i> Nashik, Maharashtra</div>
+                <div class="farmer-card-produce"><span>Tomatoes</span><span>Onions</span><span>Cucumbers</span></div>
+              </div>
+            </div>
+            <div class="farmer-card tilt-card">
+              <div class="farmer-card-photo"><img
+                  src="images/FA.jpg" style="object-position:center center"
+                  alt="Farmer Lakshmi Devi"><span class="farmer-verified"><i class="fas fa-check"></i> Verified</span>
+              </div>
+              <div class="farmer-card-body">
+                <div class="farmer-card-name">Lakshmi Devi</div>
+                <div class="farmer-card-location"><i class="fas fa-map-marker-alt"></i> Coimbatore, Tamil Nadu</div>
+                <div class="farmer-card-produce"><span>Rice</span><span>Lentils</span><span>Groundnuts</span></div>
+              </div>
+            </div>
+            <div class="farmer-card tilt-card">
+              <div class="farmer-card-photo"><img
+                  src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=400&h=200&fit=crop&crop=top"
+                  alt="Farmer Suresh Yadav"><span class="farmer-verified"><i class="fas fa-check"></i> Verified</span>
+              </div>
+              <div class="farmer-card-body">
+                <div class="farmer-card-name">Suresh Yadav</div>
+                <div class="farmer-card-location"><i class="fas fa-map-marker-alt"></i> Lucknow, UP</div>
+                <div class="farmer-card-produce"><span>Carrots</span><span>Broccoli</span><span>Lemons</span></div>
+              </div>
+            </div>
+            <div class="farmer-card tilt-card">
+              <div class="farmer-card-photo"><img
+                  src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=400&h=200&fit=crop&crop=top"
+                  alt="Farmer Meena Patel"><span class="farmer-verified"><i class="fas fa-check"></i> Verified</span>
+              </div>
+              <div class="farmer-card-body">
+                <div class="farmer-card-name">Meena Patel</div>
+                <div class="farmer-card-location"><i class="fas fa-map-marker-alt"></i> Anand, Gujarat</div>
+                <div class="farmer-card-produce"><span>Dairy</span><span>Herbs</span><span>Bananas</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="farmer-tracker">
+            <h4><i class="fas fa-route"></i> Real-Time Delivery Tracking</h4>
+            <div class="tracker-steps">
+              <div class="tracker-step complete">
+                <div class="tracker-step-icon"><i class="fas fa-check"></i></div>
+                <div class="tracker-step-label">Order Placed</div>
+              </div>
+              <div class="tracker-step complete">
+                <div class="tracker-step-icon"><i class="fas fa-check"></i></div>
+                <div class="tracker-step-label">Farm Picked</div>
+              </div>
+              <div class="tracker-step active">
+                <div class="tracker-step-icon"><i class="fas fa-box"></i></div>
+                <div class="tracker-step-label">Packed & Ready</div>
+              </div>
+              <div class="tracker-step">
+                <div class="tracker-step-icon"><i class="fas fa-truck"></i></div>
+                <div class="tracker-step-label">Out for Delivery</div>
+              </div>
+              <div class="tracker-step">
+                <div class="tracker-step-icon"><i class="fas fa-home"></i></div>
+                <div class="tracker-step-label">Delivered</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ IMPACT DASHBOARD ═══════ -->
+  <section id="impact-dashboard">
+    <div class="container text-center">
+      <div class="section-label reveal"><i class="fas fa-chart-line"></i> Impact Dashboard</div>
+      <h2 class="section-title reveal">Our Impact in Numbers</h2>
+      <p class="section-subtitle reveal">Transparent, measurable impact — because accountability matters. Here's how
+        NutriBox is creating change.</p>
+      <div class="impact-grid">
+        <div class="impact-card tilt-card reveal-scale d1">
+          <div class="impact-ring-container">
+            <svg class="impact-ring-svg" viewBox="0 0 120 120">
+              <circle class="impact-ring-bg" cx="60" cy="60" r="52" />
+              <circle class="impact-ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"
+                data-target-offset="58.8" />
+            </svg>
+            <div class="impact-ring-value"><span class="impact-ring-percent">82%</span><span
+                class="impact-ring-label-sm">of goal</span></div>
+          </div>
+          <div class="impact-card-title">Families Served</div>
+          <div class="impact-card-number"><span class="counter" data-target="10247">0</span></div>
+          <div class="impact-card-goal">Goal: 12,500</div>
+        </div>
+        <div class="impact-card tilt-card reveal-scale d2">
+          <div class="impact-ring-container">
+            <svg class="impact-ring-svg" viewBox="0 0 120 120">
+              <circle class="impact-ring-bg" cx="60" cy="60" r="52" />
+              <circle class="impact-ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"
+                data-target-offset="101.3" />
+            </svg>
+            <div class="impact-ring-value"><span class="impact-ring-percent">69%</span><span
+                class="impact-ring-label-sm">of goal</span></div>
+          </div>
+          <div class="impact-card-title">Meals Delivered</div>
+          <div class="impact-card-number"><span class="counter" data-target="51830">0</span></div>
+          <div class="impact-card-goal">Goal: 75,000</div>
+        </div>
+        <div class="impact-card tilt-card reveal-scale d3">
+          <div class="impact-ring-container">
+            <svg class="impact-ring-svg" viewBox="0 0 120 120">
+              <circle class="impact-ring-bg" cx="60" cy="60" r="52" />
+              <circle class="impact-ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"
+                data-target-offset="156.8" />
+            </svg>
+            <div class="impact-ring-value"><span class="impact-ring-percent">52%</span><span
+                class="impact-ring-label-sm">of goal</span></div>
+          </div>
+          <div class="impact-card-title">Farmers Supported</div>
+          <div class="impact-card-number"><span class="counter" data-target="523">0</span></div>
+          <div class="impact-card-goal">Goal: 1,000</div>
+        </div>
+        <div class="impact-card tilt-card reveal-scale d1">
+          <div class="impact-ring-container">
+            <svg class="impact-ring-svg" viewBox="0 0 120 120">
+              <circle class="impact-ring-bg" cx="60" cy="60" r="52" />
+              <circle class="impact-ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"
+                data-target-offset="124.1" />
+            </svg>
+            <div class="impact-ring-value"><span class="impact-ring-percent">62%</span><span
+                class="impact-ring-label-sm">of goal</span></div>
+          </div>
+          <div class="impact-card-title">Food Waste Reduced</div>
+          <div class="impact-card-number"><span class="counter" data-target="2480">0</span> kg</div>
+          <div class="impact-card-goal">Goal: 4,000 kg</div>
+        </div>
+        <div class="impact-card tilt-card reveal-scale d2">
+          <div class="impact-ring-container">
+            <svg class="impact-ring-svg" viewBox="0 0 120 120">
+              <circle class="impact-ring-bg" cx="60" cy="60" r="52" />
+              <circle class="impact-ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"
+                data-target-offset="85" />
+            </svg>
+            <div class="impact-ring-value"><span class="impact-ring-percent">74%</span><span
+                class="impact-ring-label-sm">of goal</span></div>
+          </div>
+          <div class="impact-card-title">CO₂ Emissions Saved</div>
+          <div class="impact-card-number"><span class="counter" data-target="1850">0</span> kg</div>
+          <div class="impact-card-goal">Goal: 2,500 kg</div>
+        </div>
+      </div>
+      <div class="sdg-banner reveal">
+        <div class="sdg-visual">
+          <div class="sdg-number">2</div>
+          <div class="sdg-text">Zero<br>Hunger</div>
+        </div>
+        <div class="sdg-content" style="text-align:left">
+          <h3>Aligned with UN Sustainable Development Goal 2</h3>
+          <p>NutriBox directly contributes to ending hunger, achieving food security, improving nutrition, and promoting
+            sustainable agriculture. Every box sold brings us one step closer to a world without hunger.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SUBSCRIPTION PLANS ═══════ -->
+  <section id="subscription-plans">
+    <div class="container text-center">
+      <div class="section-label reveal"><i class="fas fa-sync-alt"></i> Subscriptions</div>
+      <h2 class="section-title reveal">Never Run Out of Nutrition</h2>
+      <p class="section-subtitle reveal">Subscribe and save. Get your favourite NutriBox delivered on your schedule —
+        hassle-free, flexible, and always fresh.</p>
+      <div class="plans-grid">
+        <div class="plan-card tilt-card reveal-scale d1">
+          <div class="plan-icon-wrap"><i class="fas fa-box"></i></div>
+          <div class="plan-name">Weekly</div>
+          <div class="plan-frequency">Delivered every 7 days</div>
+          <div class="plan-price">₹449 <small>/delivery</small></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check-circle"></i> Fresh weekly delivery</li>
+            <li><i class="fas fa-check-circle"></i> Priority customer support</li>
+            <li><i class="fas fa-check-circle"></i> Free delivery on every order</li>
+            <li><i class="fas fa-check-circle"></i> 5% loyalty points earned</li>
+            <li><i class="fas fa-check-circle"></i> Seasonal recipe cards included</li>
+          </ul>
+          <button class="btn btn-outline" onclick="showToast('🎉 Weekly plan selected! Proceed to checkout.')">Select
+            Weekly</button>
+        </div>
+        <div class="plan-card featured tilt-card reveal-scale d2">
+          <div class="plan-popular">Most Popular</div>
+          <div class="plan-icon-wrap"><i class="fas fa-boxes-stacked"></i></div>
+          <div class="plan-name">Bi-Weekly</div>
+          <div class="plan-frequency">Delivered every 14 days</div>
+          <div class="plan-price">₹399 <small>/delivery</small></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check-circle"></i> Everything in Weekly</li>
+            <li><i class="fas fa-check-circle"></i> 10% loyalty points earned</li>
+            <li><i class="fas fa-check-circle"></i> Early access to new boxes</li>
+            <li><i class="fas fa-check-circle"></i> Free nutrition consultation</li>
+            <li><i class="fas fa-check-circle"></i> Save ₹100 vs. weekly plan</li>
+          </ul>
+          <button class="btn btn-primary"
+            onclick="showToast('🎉 Bi-Weekly plan selected! Our most popular choice.')">Select Bi-Weekly</button>
+        </div>
+        <div class="plan-card tilt-card reveal-scale d3">
+          <div class="plan-icon-wrap"><i class="fas fa-cubes"></i></div>
+          <div class="plan-name">Monthly</div>
+          <div class="plan-frequency">Delivered every 30 days</div>
+          <div class="plan-price">₹349 <small>/delivery</small></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check-circle"></i> Everything in Bi-Weekly</li>
+            <li><i class="fas fa-check-circle"></i> 15% loyalty points earned</li>
+            <li><i class="fas fa-check-circle"></i> Exclusive member discounts</li>
+            <li><i class="fas fa-check-circle"></i> Birthday surprise box</li>
+            <li><i class="fas fa-check-circle"></i> Save ₹200 vs. weekly plan</li>
+          </ul>
+          <button class="btn btn-outline"
+            onclick="showToast('🎉 Monthly plan selected! Maximum savings unlocked.')">Select Monthly</button>
+        </div>
+      </div>
+      <div class="plan-reassurance reveal">
+        <div class="reassurance-item">
+          <div class="reassurance-icon"><i class="fas fa-pause-circle"></i></div><span>Pause anytime, no questions
+            asked</span>
+        </div>
+        <div class="reassurance-item">
+          <div class="reassurance-icon"><i class="fas fa-times-circle"></i></div><span>Cancel anytime — zero fees</span>
+        </div>
+        <div class="reassurance-item">
+          <div class="reassurance-icon"><i class="fas fa-exchange-alt"></i></div><span>Switch plans whenever you
+            want</span>
+        </div>
+        <div class="reassurance-item">
+          <div class="reassurance-icon"><i class="fas fa-shield-alt"></i></div><span>100% money-back guarantee</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ DONATE A BOX ═══════ -->
+  <section id="donate">
+    <div class="container">
+      <div class="donate-layout">
+        <div class="donate-content reveal-left">
+          <div class="section-label"><i class="fas fa-heart"></i> Give Back</div>
+          <h2>Sponsor a NutriBox for a Family <span>in Need</span></h2>
+          <p>Your generosity can change a family's week. When you donate a NutriBox, you're not just giving food —
+            you're giving hope, health, and dignity. Every sponsored box goes directly to a verified low-income family
+            in your community.</p>
+          <div class="donate-stats">
+            <div class="donate-stat">
+              <div class="number">3,200+</div>
+              <div class="label">Boxes Donated</div>
+            </div>
+            <div class="donate-stat">
+              <div class="number">850+</div>
+              <div class="label">Donors</div>
+            </div>
+            <div class="donate-stat">
+              <div class="number">12</div>
+              <div class="label">Cities Reached</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:.5rem;color:var(--text-muted);font-size:.85rem"><i
+              class="fas fa-certificate" style="color:var(--green-600)"></i> All donations are eligible for tax benefits
+            under Section 80G</div>
+          <div style="margin-top:1.5rem;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-lg)">
+            <img src="images/donate.png" alt="Family receiving a NutriBox donation"
+              style="width:100%;height:auto;display:block">
+          </div>
+        </div>
+        <div class="donate-form-card reveal-right d2">
+          <h3>Choose Your Impact</h3>
+          <div class="donate-amounts">
+            <div class="donate-amount" onclick="selectDonation(this,299)">
+              <div class="donate-amount-value">₹299</div>
+              <div class="donate-amount-label">1 Student Box</div>
+            </div>
+            <div class="donate-amount selected" onclick="selectDonation(this,499)">
+              <div class="donate-amount-value">₹499</div>
+              <div class="donate-amount-label">1 Family Box</div>
+            </div>
+            <div class="donate-amount" onclick="selectDonation(this,999)">
+              <div class="donate-amount-value">₹999</div>
+              <div class="donate-amount-label">2 Family Boxes</div>
+            </div>
+            <div class="donate-amount" onclick="selectDonation(this,1999)">
+              <div class="donate-amount-value">₹1,999</div>
+              <div class="donate-amount-label">4 Family Boxes</div>
+            </div>
+            <div class="donate-amount" onclick="selectDonation(this,4999)">
+              <div class="donate-amount-value">₹4,999</div>
+              <div class="donate-amount-label">10 Family Boxes</div>
+            </div>
+            <div class="donate-amount" onclick="selectDonation(this,9999)">
+              <div class="donate-amount-value">₹9,999</div>
+              <div class="donate-amount-label">Corporate Pack</div>
+            </div>
+          </div>
+          <div class="donate-custom"><input type="number" placeholder="Enter custom amount (₹)"
+              id="donate-custom-input"></div>
+          <div class="donate-impact-note"><i class="fas fa-info-circle"></i> Your ₹499 donation provides a family of 4
+            with nutritious meals for 3 days.</div>
+          <button class="btn btn-secondary" style="width:100%;justify-content:center"
+            onclick="showToast('💝 Thank you for your generous donation! A family will eat better because of you.')"><i
+              class="fas fa-heart"></i> Sponsor a NutriBox</button>
+          <div class="trust-badges">
+            <span class="trust-badge-item"><i class="fas fa-lock"></i> Secure Payment</span>
+            <span class="trust-badge-item"><i class="fas fa-receipt"></i> Tax Receipt</span>
+            <span class="trust-badge-item"><i class="fas fa-check-double"></i> Verified Impact</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ ABOUT US ═══════ -->
+  <section id="about-us">
+    <canvas id="about-particle-canvas"></canvas>
+    <div class="container">
+      <div class="about-hero reveal">
+        <div class="section-label"><i class="fas fa-info-circle"></i> About NutriBox</div>
+        <h2 class="section-title">Our Mission, Our Purpose</h2>
+        <div class="mission-statement">Making nutritious food affordable while supporting local farmers and reducing
+          hunger.</div>
+      </div>
+      <div class="about-values">
+        <div class="about-value tilt-card reveal-scale d1">
+          <div class="about-value-icon"><i class="fas fa-seedling"></i></div>
+          <h3>Sustainability First</h3>
+          <p>From eco-friendly packaging to local sourcing, every decision we make considers our planet's future
+            alongside today's nutrition needs.</p>
+        </div>
+        <div class="about-value tilt-card reveal-scale d2">
+          <div class="about-value-icon"><i class="fas fa-handshake"></i></div>
+          <h3>Community Driven</h3>
+          <p>We exist because of — and for — the communities we serve. Local farmers, local families, local impact.
+            Everything stays in the ecosystem.</p>
+        </div>
+        <div class="about-value tilt-card reveal-scale d3">
+          <div class="about-value-icon"><i class="fas fa-lightbulb"></i></div>
+          <h3>Innovation with Heart</h3>
+          <p>We combine technology (AI nutrition matching, QR traceability) with deep empathy to create solutions that
+            actually work for real people.</p>
+        </div>
+      </div>
+      <div class="about-story">
+        <div class="about-story-visual reveal-left">
+          <img src="images/CR.jpeg"
+            alt="Happy family enjoying healthy meal together">
+        </div>
+        <div class="about-story-content reveal-right d2">
+          <h2>Our Story</h2>
+          <p>NutriBox was born from a simple observation: in a country that produces enough food to feed 1.4 billion
+            people, millions still go hungry — not because food doesn't exist, but because it doesn't reach the right
+            families at the right price.</p>
+          <p>We started in 2024 with a pilot program serving 50 families in one city. Today, we've expanded to serve
+            over 10,000 families across 12 cities, partnering with 500+ local farmers who share our vision of a
+            well-nourished India.</p>
+          <p>Our approach is simple: cut the middlemen, leverage technology, and build a supply chain that works for
+            everyone — farmers earn more, families pay less, and communities grow stronger.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ CONTACT & SUPPORT ═══════ -->
+  <section id="contact-support">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:3rem">
+        <div class="section-label reveal"><i class="fas fa-headset"></i> Support</div>
+        <h2 class="section-title reveal">We're Here to Help</h2>
+        <p class="section-subtitle reveal">Got questions? Our team is ready to assist you — reach out through any
+          channel that's convenient for you.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-channels reveal-left">
+          <div class="contact-channel channel-chat"
+            onclick="showToast('💬 Live chat starting... An agent will be with you shortly!')">
+            <div class="contact-channel-icon"><i class="fas fa-comments"></i></div>
+            <div class="contact-channel-text">
+              <h4>Live Chat</h4>
+              <p>Chat with us now — avg. response under 2 mins</p>
+            </div>
+          </div>
+          <div class="contact-channel channel-whatsapp"
+            onclick="showToast('📱 Opening WhatsApp... Message us at +91 98765 43210')">
+            <div class="contact-channel-icon"><i class="fab fa-whatsapp"></i></div>
+            <div class="contact-channel-text">
+              <h4>WhatsApp</h4>
+              <p>Message us on WhatsApp anytime</p>
+            </div>
+          </div>
+          <div class="contact-channel channel-email" onclick="showToast('📧 Email us at support@nutribox.in')">
+            <div class="contact-channel-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-channel-text">
+              <h4>Email Support</h4>
+              <p>support@nutribox.in</p>
+            </div>
+          </div>
+          <div class="contact-channel channel-phone" onclick="showToast('📞 Call us at 1800-2569-7838 (toll-free)')">
+            <div class="contact-channel-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="contact-channel-text">
+              <h4>Phone Support</h4>
+              <p>1800-1256-7838 (toll-free)</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-section reveal-right d2">
+          <h3>Frequently Asked Questions</h3>
+          <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">How does NutriBox ensure food
+              quality and freshness?<i class="fas fa-chevron-down"></i></button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Every NutriBox is packed fresh from locally sourced ingredients. We maintain
+                a cold-chain supply process where needed, and all produce is quality-checked at our facilities. Our
+                farm-to-table timeline is under 48 hours, ensuring maximum freshness. Each box also includes a QR code
+                so you can trace exactly which farm your food came from.</div>
+            </div>
+          </div>
+          <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Can I customize what goes inside
+              my NutriBox?<i class="fas fa-chevron-down"></i></button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Currently, our boxes are curated by nutritionists for optimal balance.
+                However, you can specify dietary preferences (vegetarian, non-vegetarian, vegan) and allergies during
+                checkout. We're also developing a fully customizable box option — coming soon!</div>
+            </div>
+          </div>
+          <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">How does the subscription work?
+              Can I really cancel anytime?<i class="fas fa-chevron-down"></i></button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Absolutely! Our subscriptions are completely flexible. Choose weekly,
+                bi-weekly, or monthly delivery. You can pause, skip a delivery, switch plans, or cancel entirely with
+                zero cancellation fees. Just update your preference from your dashboard at least 48 hours before your
+                next delivery date.</div>
+            </div>
+          </div>
+          <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Where does NutriBox deliver? Is
+              my area covered?<i class="fas fa-chevron-down"></i></button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">We currently deliver across 12 major Indian cities including Delhi, Mumbai,
+                Bangalore, Chennai, Pune, Hyderabad, and more. We're expanding rapidly! Enter your pincode on our
+                checkout page to check availability.</div>
+            </div>
+          </div>
+          <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">How are donations used?<i
+                class="fas fa-chevron-down"></i></button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">100% of your donation goes toward purchasing and delivering a NutriBox to a
+                verified low-income family. We partner with local NGOs and community organizations to identify families
+                most in need. All donations are tax-deductible under Section 80G.</div>
+            </div>
+          </div>
+          <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">How do loyalty reward points
+              work?<i class="fas fa-chevron-down"></i></button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Every purchase earns you NutriPoints! Earn 5–15% back in points depending on
+                your subscription plan. Points can be redeemed for discounts on future orders, free add-ons, or even
+                donated to sponsor boxes. 100 points = ₹10 in value.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon"><i class="fas fa-seedling"></i></div>NutriBox
+          </div>
+          <p>Making nutritious food affordable while supporting local farmers and reducing hunger. Every box we deliver
+            is a step toward a healthier, more equitable India.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Quick Links</h4><a href="#nutrition-boxes">Nutrition Boxes</a><a href="#personalized-nutrition">Get
+            Matched</a><a href="#subscription-plans">Subscriptions</a><a href="#donate">Donate a Box</a><a
+            href="#impact-dashboard">Impact Dashboard</a>
+        </div>
+        <div class="footer-column">
+          <h4>For Farmers</h4><a href="#farmer-marketplace">Farmer Marketplace</a><a href="#farmer-marketplace">Register
+            as a Farmer</a><a href="#farmer-marketplace">Pricing & Payments</a><a href="#farmer-marketplace">Training
+            Resources</a><a href="#farmer-marketplace">Success Stories</a>
+        </div>
+        <div class="footer-column">
+          <h4>Company</h4><a href="#about-us">About Us</a><a href="#contact-support">Contact & Support</a><a
+            href="#contact-support">FAQ</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 NutriBox. All rights reserved. Made with ❤️ for
+          India.</span><span>Supporting UN SDG 2 — Zero Hunger</span></div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <div class="toast-icon"><i class="fas fa-check"></i></div><span id="toast-message">Item added to cart!</span>
+  </div>
+
+  <!-- Chatbot -->
+  <div class="chatbot-panel" id="chatbot-panel" aria-hidden="true">
+    <div class="chatbot-header">
+      <div class="chatbot-brand">
+        <div class="chatbot-avatar"><i class="fas fa-robot"></i></div>
+        <div>
+          <h3>NutriAI Assistant</h3>
+          <p>AI-generated answers about NutriBox</p>
+        </div>
+      </div>
+      <button class="chatbot-close" id="chatbot-close" aria-label="Close chat"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chatbot-body">
+      <div class="chatbot-hint">Ask me about boxes, farmers, donations, delivery, subscriptions, or impact.</div>
+      <div class="chatbot-messages" id="chatbot-messages"></div>
+      <div class="chatbot-suggestions">
+        <button class="chatbot-suggestion" data-chat-suggest="What is NutriBox?">What is NutriBox?</button>
+        <button class="chatbot-suggestion" data-chat-suggest="How do subscriptions work?">Subscriptions</button>
+        <button class="chatbot-suggestion" data-chat-suggest="Where do you deliver?">Delivery</button>
+        <button class="chatbot-suggestion" data-chat-suggest="How are donations used?">Donations</button>
+      </div>
+    </div>
+    <div class="chatbot-footer">
+      <div class="chatbot-input-row">
+        <input class="chatbot-input" id="chatbot-input" type="text" placeholder="Ask NutriAI a question..."
+          aria-label="Chat input">
+        <button class="chatbot-send" id="chatbot-send" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="chatbot-launcher" id="chatbot-launcher" role="button" tabindex="0" aria-label="Open NutriAI chat">
+    <i class="fas fa-comments"></i>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+     THREE.JS (CDN) + ALL JAVASCRIPT
+     ═══════════════════════════════════════════════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    document.body.classList.add('page-opening');
+
+    /* ═══════ LOADING SCREEN ═══════ */
+    window.addEventListener('load', () => { setTimeout(() => { document.getElementById('loader-screen').classList.add('hidden'); document.body.classList.add('page-opened') }, 2200) });
+
+    /* ═══════ CUSTOM CURSOR ═══════ */
+    const cursorDot = document.getElementById('cursor-dot');
+    const cursorRing = document.getElementById('cursor-ring');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+    const isMobile = window.innerWidth <= 768;
+
+    if (!isMobile) {
+      document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; cursorDot.style.left = mouseX + 'px'; cursorDot.style.top = mouseY + 'px' });
+      function animateCursor() { ringX += (mouseX - ringX) * .15; ringY += (mouseY - ringY) * .15; cursorRing.style.left = ringX + 'px'; cursorRing.style.top = ringY + 'px'; requestAnimationFrame(animateCursor) }
+      animateCursor();
+      setTimeout(() => document.body.classList.add('cursor-ready'), 300);
+
+      document.querySelectorAll('a,button,.quiz-option,.donate-amount,.product-card,.plan-card,.contact-channel').forEach(el => {
+        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+      });
+    }
+
+    /* ═══════ THREE.JS 3D HERO SCENE ═══════ */
+    (function () {
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas || isMobile) return;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, canvas.parentElement.offsetWidth / canvas.parentElement.offsetHeight, .1, 100);
+      camera.position.z = 5;
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(canvas.parentElement.offsetWidth, canvas.parentElement.offsetHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Lights
+      const ambientLight = new THREE.AmbientLight(0xffffff, .6);
+      scene.add(ambientLight);
+      const dirLight = new THREE.DirectionalLight(0xfff4e0, .8);
+      dirLight.position.set(5, 5, 5);
+      scene.add(dirLight);
+      const pointLight = new THREE.PointLight(0x52B788, .5, 20);
+      pointLight.position.set(-3, 2, 3);
+      scene.add(pointLight);
+
+      // Materials
+      const greenMat = new THREE.MeshPhongMaterial({ color: 0x52B788, transparent: true, opacity: .35, shininess: 80 });
+      const orangeMat = new THREE.MeshPhongMaterial({ color: 0xF4A261, transparent: true, opacity: .3, shininess: 80 });
+      const creamMat = new THREE.MeshPhongMaterial({ color: 0xF6BD60, transparent: true, opacity: .25, shininess: 60 });
+      const blueMat = new THREE.MeshPhongMaterial({ color: 0x60A5FA, transparent: true, opacity: .2, shininess: 60 });
+
+      // Shapes
+      const shapes = [];
+      function addShape(geo, mat, pos, scale) { const m = new THREE.Mesh(geo, mat); m.position.set(...pos); m.scale.set(scale, scale, scale); scene.add(m); shapes.push({ mesh: m, rotSpeed: { x: Math.random() * .005 + .002, y: Math.random() * .005 + .002 }, floatSpeed: Math.random() * .5 + .3, floatAmp: Math.random() * .3 + .1, baseY: pos[1] }); return m }
+
+      addShape(new THREE.TorusGeometry(.6, .25, 16, 32), greenMat, [-2.5, 1.5, -2], 1);
+      addShape(new THREE.IcosahedronGeometry(.5, 0), orangeMat, [2.8, -1, -1.5], 1);
+      addShape(new THREE.OctahedronGeometry(.4, 0), creamMat, [-1.5, -1.5, -1], 1);
+      addShape(new THREE.TorusKnotGeometry(.35, .12, 64, 16), greenMat, [3, 1.8, -2.5], .7);
+      addShape(new THREE.SphereGeometry(.3, 32, 32), blueMat, [0, 2.5, -2], 1);
+      addShape(new THREE.DodecahedronGeometry(.35, 0), orangeMat, [-3, -0.5, -1.5], .8);
+      addShape(new THREE.TetrahedronGeometry(.3, 0), creamMat, [1.5, -2, -1], 1);
+      addShape(new THREE.TorusGeometry(.25, .1, 16, 32), blueMat, [3.5, .5, -3], .9);
+
+      let heroMouseX = 0, heroMouseY = 0;
+      document.querySelector('.hero').addEventListener('mousemove', e => { const r = canvas.parentElement.getBoundingClientRect(); heroMouseX = (e.clientX - r.left) / r.width * 2 - 1; heroMouseY = (e.clientY - r.top) / r.height * 2 - 1 });
+
+      let time = 0;
+      function animate() {
+        requestAnimationFrame(animate); time += .01;
+        shapes.forEach(s => { s.mesh.rotation.x += s.rotSpeed.x; s.mesh.rotation.y += s.rotSpeed.y; s.mesh.position.y = s.baseY + Math.sin(time * s.floatSpeed) * s.floatAmp });
+        camera.position.x += (.3 * heroMouseX - camera.position.x) * .02;
+        camera.position.y += (-.3 * heroMouseY - camera.position.y) * .02;
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera)
+      }
+      animate();
+
+      window.addEventListener('resize', () => { const w = canvas.parentElement.offsetWidth; const h = canvas.parentElement.offsetHeight; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h) });
+    })();
+
+    /* ═══════ HERO PARTICLE SYSTEM ═══════ */
+    (function () {
+      const canvas = document.getElementById('particle-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      function resize() { w = canvas.parentElement.offsetWidth; h = canvas.parentElement.offsetHeight; canvas.width = w; canvas.height = h }
+      resize(); window.addEventListener('resize', resize);
+
+      const particles = [];
+      const count = isMobile ? 20 : 45;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * 2000, y: Math.random() * 1200, r: Math.random() * 3 + 1,
+          speedX: (Math.random() - .5) * .3, speedY: -Math.random() * .4 - .1,
+          opacity: Math.random() * .3 + .1,
+          color: Math.random() > .5 ? '82,183,136' : '244,162,97'
+        });
+      }
+      function drawParticles() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => {
+          p.x += p.speedX; p.y += p.speedY;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w }
+          if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.color},${p.opacity})`; ctx.fill()
+        });
+        requestAnimationFrame(drawParticles)
+      }
+      drawParticles();
+    })();
+
+    /* ═══════ ABOUT SECTION PARTICLES ═══════ */
+    (function () {
+      const canvas = document.getElementById('about-particle-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const section = document.getElementById('about-us');
+      function resize() { canvas.width = section.offsetWidth; canvas.height = section.offsetHeight }
+      resize(); window.addEventListener('resize', resize);
+
+      const particles = [];
+      for (let i = 0; i < 25; i++) {
+        particles.push({
+          x: Math.random() * 2000, y: Math.random() * 2000, r: Math.random() * 2 + .5,
+          speedX: (Math.random() - .5) * .2, speedY: (Math.random() - .5) * .2,
+          opacity: Math.random() * .15 + .05
+        });
+      }
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.speedX; p.y += p.speedY;
+          if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(45,106,79,${p.opacity})`; ctx.fill()
+        });
+        requestAnimationFrame(draw)
+      }
+      draw();
+    })();
+
+    /* ═══════ 3D CARD TILT EFFECT ═══════ */
+    if (!isMobile) {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+          const tiltX = (y - .5) * -10;
+          const tiltY = (x - .5) * 10;
+          card.style.transform = `perspective(600px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.02)`;
+          card.style.boxShadow = `${-tiltY * 2}px ${tiltX * 2}px 30px rgba(0,0,0,.1)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = ''; card.style.boxShadow = '';
+        });
+      });
+    }
+
+    /* ═══════ HERO 3D TILT CARD ═══════ */
+    if (!isMobile) {
+      const heroCard = document.getElementById('hero-tilt-card');
+      const heroInner = document.getElementById('hero-tilt-inner');
+      if (heroCard && heroInner) {
+        heroCard.addEventListener('mousemove', e => {
+          const rect = heroCard.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+          heroInner.style.transform = `rotateX(${(y - .5) * -12}deg) rotateY(${(x - .5) * 12}deg)`;
+        });
+        heroCard.addEventListener('mouseleave', () => { heroInner.style.transform = '' });
+      }
+    }
+
+    /* ═══════ HEADER SCROLL ═══════ */
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 20) });
+
+    /* ═══════ ACTIVE NAV LINK ═══════ */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id') });
+      navLinks.forEach(l => { l.classList.remove('active'); if (l.getAttribute('href') === '#' + current) l.classList.add('active') })
+    });
+
+    /* ═══════ MOBILE NAV ═══════ */
+    document.getElementById('mobile-toggle').addEventListener('click', () => { document.getElementById('mobile-nav').classList.toggle('open') });
+    function closeMobileNav() { document.getElementById('mobile-nav').classList.remove('open') }
+
+    /* ═══════ CART SYSTEM ═══════ */
+    let cart = [];
+    function addToCart(name, price, icon) { cart.push({ name, price, icon }); updateCart(); showToast('🛒 ' + name + ' added to cart!') }
+    function removeFromCart(i) { cart.splice(i, 1); updateCart() }
+    function updateCart() {
+      const count = document.getElementById('cart-count'), items = document.getElementById('cart-items'), empty = document.getElementById('cart-empty'), footer = document.getElementById('cart-footer'), total = document.getElementById('cart-total');
+      count.textContent = cart.length;
+      if (!cart.length) { empty.style.display = 'block'; items.innerHTML = ''; footer.style.display = 'none'; return }
+      empty.style.display = 'none'; footer.style.display = 'block';
+      let html = '', sum = 0;
+      cart.forEach((item, i) => {
+        sum += item.price;
+        html += `<div class="cart-item"><div class="cart-item-emoji"><i class="fas ${item.icon}" style="color:var(--primary)"></i></div><div class="cart-item-info"><div class="cart-item-name">${item.name}</div><div class="cart-item-price">₹${item.price}</div></div><button class="cart-item-remove" onclick="removeFromCart(${i})"><i class="fas fa-trash-alt"></i></button></div>`
+      });
+      items.innerHTML = html; total.textContent = '₹' + sum
+    }
+    document.getElementById('cart-toggle').addEventListener('click', () => { document.getElementById('cart-sidebar').classList.add('open'); document.getElementById('cart-overlay').classList.add('open') });
+    document.getElementById('cart-close').addEventListener('click', closeCart);
+    document.getElementById('cart-overlay').addEventListener('click', closeCart);
+    function closeCart() { document.getElementById('cart-sidebar').classList.remove('open'); document.getElementById('cart-overlay').classList.remove('open') }
+
+    /* ═══════ TOAST ═══════ */
+    function showToast(msg) { const t = document.getElementById('toast'); document.getElementById('toast-message').textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3500) }
+
+    /* ═══════ CHATBOT ═══════ */
+    const chatbotPanel = document.getElementById('chatbot-panel');
+    const chatbotLauncher = document.getElementById('chatbot-launcher');
+    const chatbotClose = document.getElementById('chatbot-close');
+    const chatbotMessages = document.getElementById('chatbot-messages');
+    const chatbotInput = document.getElementById('chatbot-input');
+    const chatbotSend = document.getElementById('chatbot-send');
+
+    const chatbotKnowledge = [
+      {
+        keywords: ['what is nutribox', 'about nutribox', 'who are you', 'what do you do'],
+        replies: [
+          'NutriBox is an affordable nutrition platform that connects families with curated food boxes, local farmers, and community impact.',
+          'We built NutriBox to make healthy food easier to access, while keeping the supply chain direct, transparent, and farmer-friendly.'
+        ]
+      },
+      {
+        keywords: ['nutrition boxes', 'box price', 'boxes', 'products', 'family box', 'student box', 'kids box', 'senior box'],
+        replies: [
+          'Our main boxes are Basic Family Box, Student Box, Kids Nutrition Box, and Senior Citizen Box. Each one is designed for a different need and budget.',
+          'You can explore nutrition boxes starting from student-friendly pricing up to family-focused bundles, all curated for everyday nourishment.'
+        ]
+      },
+      {
+        keywords: ['farmers', 'farmer marketplace', 'local farmers', 'sourcing', 'verified'],
+        replies: [
+          'The Farmer Marketplace lets NutriBox buy directly from verified local farmers, helping them get fair prices and faster payments.',
+          'We keep the chain short: local farmers supply the produce, NutriBox handles logistics, and families get fresh food at better value.'
+        ]
+      },
+      {
+        keywords: ['delivery', 'deliver', 'shipping', 'area covered', 'pincode'],
+        replies: [
+          'NutriBox currently delivers across 12 major Indian cities and is expanding quickly. You can use your pincode during checkout to check availability.',
+          'Delivery is designed to stay fast and fresh, with city coverage growing as the network of farmers and logistics partners expands.'
+        ]
+      },
+      {
+        keywords: ['subscriptions', 'subscription', 'cancel', 'weekly', 'monthly'],
+        replies: [
+          'Subscriptions are flexible. You can choose weekly, bi-weekly, or monthly delivery, and you can pause or cancel without fees.',
+          'NutriBox subscriptions are built to fit real routines, so you can switch plans, skip deliveries, or stop anytime from your dashboard.'
+        ]
+      },
+      {
+        keywords: ['donation', 'donate', 'tax', '80g', 'gift a box'],
+        replies: [
+          'Donations sponsor NutriBoxes for verified families in need. The impact is direct, and donations are tax-deductible under Section 80G.',
+          'When you donate, the funds go toward purchasing and delivering nutrition boxes through local community partners for families who need them most.'
+        ]
+      },
+      {
+        keywords: ['impact', 'sdg', 'zero hunger', 'stats', 'families served', 'farmers supported'],
+        replies: [
+          'NutriBox is aligned with UN SDG 2: Zero Hunger, with impact built around families served, meals delivered, farmers supported, and food waste reduced.',
+          'The project measures success through real-world outcomes: more families fed, more farmers paid fairly, and less food wasted.'
+        ]
+      },
+      {
+        keywords: ['quality', 'freshness', 'ingredients', 'natural'],
+        replies: [
+          'Freshness comes from direct sourcing and curated packaging. The boxes are built around natural ingredients and fast delivery from local supply networks.',
+          'NutriBox focuses on simple, wholesome ingredients and a short farm-to-table path so the food stays fresher when it reaches families.'
+        ]
+      }
+    ];
+
+    function randomItem(items) {
+      return items[Math.floor(Math.random() * items.length)];
+    }
+
+    function normalizeChatText(text) {
+      return text.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function addChatMessage(text, role) {
+      const message = document.createElement('div');
+      message.className = 'chat-message ' + role;
+      message.textContent = text;
+      chatbotMessages.appendChild(message);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    function showTypingIndicator() {
+      const typing = document.createElement('div');
+      typing.className = 'chatbot-typing';
+      typing.id = 'chatbot-typing';
+      typing.innerHTML = '<span></span><span></span><span></span>';
+      chatbotMessages.appendChild(typing);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    function hideTypingIndicator() {
+      const typing = document.getElementById('chatbot-typing');
+      if (typing) typing.remove();
+    }
+
+    function buildChatReply(userText) {
+      const normalized = normalizeChatText(userText);
+      const topic = chatbotKnowledge.find(entry => entry.keywords.some(keyword => normalized.includes(keyword)));
+      const opener = randomItem([
+        'Absolutely.',
+        'Here is the short version.',
+        'Yes - here is what NutriBox does.',
+        'I can help with that.'
+      ]);
+      const closer = randomItem([
+        'If you want, I can also explain the farmer side, donations, or delivery in more detail.',
+        'Ask me another project question anytime.',
+        'I can also break this down by boxes, impact, or support options.',
+        'If you have a follow-up, just type it here.'
+      ]);
+
+      if (topic) {
+        return opener + ' ' + randomItem(topic.replies) + ' ' + closer;
+      }
+
+      if (normalized.includes('hello') || normalized.includes('hi') || normalized.includes('hey')) {
+        return 'Hi. I am NutriAI, and I can answer questions about NutriBox, farmers, subscriptions, donations, delivery, and impact.';
+      }
+
+      return 'I am tuned for NutriBox project questions. Try asking about nutrition boxes, the farmer marketplace, delivery coverage, donations, subscriptions, or impact.';
+    }
+
+    function sendChatMessage(messageText) {
+      const text = (messageText ?? chatbotInput.value).trim();
+      if (!text) return;
+      addChatMessage(text, 'user');
+      chatbotInput.value = '';
+      showTypingIndicator();
+      setTimeout(() => {
+        hideTypingIndicator();
+        addChatMessage(buildChatReply(text), 'bot');
+      }, 650);
+    }
+
+    function openChatbot() {
+      chatbotPanel.classList.add('open');
+      chatbotPanel.setAttribute('aria-hidden', 'false');
+      setTimeout(() => chatbotInput.focus(), 150);
+    }
+
+    function closeChatbot() {
+      chatbotPanel.classList.remove('open');
+      chatbotPanel.setAttribute('aria-hidden', 'true');
+    }
+
+    function toggleChatbot() {
+      if (chatbotPanel.classList.contains('open')) closeChatbot(); else openChatbot();
+    }
+
+    chatbotLauncher.addEventListener('click', toggleChatbot);
+    chatbotLauncher.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleChatbot(); } });
+    chatbotClose.addEventListener('click', closeChatbot);
+    chatbotSend.addEventListener('click', sendChatMessage);
+    chatbotInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendChatMessage(); });
+    document.querySelectorAll('.chatbot-suggestion').forEach(button => {
+      button.addEventListener('click', () => {
+        openChatbot();
+        const question = button.dataset.chatSuggest || button.textContent;
+        chatbotInput.value = question;
+        setTimeout(() => sendChatMessage(question), 80);
+      });
+    });
+
+    addChatMessage('Hello, I am NutriAI. Ask me anything about NutriBox and I will answer in a project-aware way.', 'bot');
+
+    /* ═══════ SCROLL REVEAL — ENHANCED ═══════ */
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible') })
+    }, { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale,.reveal-rotate').forEach(el => revealObserver.observe(el));
+
+    /* ═══════ ANIMATED COUNTERS ═══════ */
+    const countersAnimated = new Set();
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting && !countersAnimated.has(entry.target)) { countersAnimated.add(entry.target); animateCounter(entry.target) } })
+    }, { threshold: .5 });
+    document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target); const start = performance.now(); const duration = 2000;
+      function update(now) { const progress = Math.min((now - start) / duration, 1); const eased = 1 - Math.pow(1 - progress, 3); el.textContent = Math.floor(target * eased).toLocaleString('en-IN'); if (progress < 1) requestAnimationFrame(update); else el.textContent = target.toLocaleString('en-IN') }
+      requestAnimationFrame(update)
+    }
+
+    /* ═══════ CIRCULAR PROGRESS RINGS ═══════ */
+    const ringObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const ring = entry.target; const targetOffset = parseFloat(ring.dataset.targetOffset);
+          setTimeout(() => { ring.style.strokeDashoffset = targetOffset }, 200);
+          ringObserver.unobserve(ring)
+        }
+      })
+    }, { threshold: .5 });
+    document.querySelectorAll('.impact-ring-fill').forEach(r => ringObserver.observe(r));
+
+    /* ═══════ TESTIMONIAL CAROUSEL ═══════ */
+    let currentSlide = 0;
+    function goToSlide(n) {
+      currentSlide = n; const track = document.getElementById('testimonials-track'); const card = track.children[0]; if (!card) return;
+      const gap = 24; const cardW = card.offsetWidth; track.style.transition = 'transform .5s ease'; track.style.transform = `translateX(-${n * (cardW + gap)}px)`;
+      document.querySelectorAll('.testimonial-dot').forEach((d, i) => d.classList.toggle('active', i === n))
+    }
+    setInterval(() => { currentSlide = (currentSlide + 1) % 3; goToSlide(currentSlide) }, 5000);
+
+    /* ═══════ QUIZ SYSTEM ═══════ */
+    const quizAnswers = {};
+    function selectOption(el, step, value) { el.parentElement.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); quizAnswers['step' + step] = value; const btn = document.getElementById('quiz-next-' + step); if (btn) btn.disabled = false }
+    function updateSlider(el) { document.getElementById('family-size-display').textContent = el.value; quizAnswers.familySize = parseInt(el.value) }
+    function nextStep(n) { document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active')); document.getElementById('quiz-step-' + n).classList.add('active'); document.getElementById('quiz-progress').style.width = (n * 20) + '%' }
+    function prevStep(n) { document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active')); document.getElementById('quiz-step-' + n).classList.add('active'); document.getElementById('quiz-progress').style.width = (n * 20) + '%' }
+    function showResult() {
+      document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active')); document.getElementById('quiz-result').classList.add('active'); document.getElementById('quiz-progress').style.width = '100%';
+      const age = quizAnswers.step1, budget = quizAnswers.step3;
+      let rec = { name: 'Basic Family Box', price: '₹499/box', icon: 'fa-users', desc: 'A wholesome mix of grains, proteins, and seasonal vegetables — designed to keep your entire family nourished and happy.' };
+      if (age === 'under18') rec = { name: 'Kids Nutrition Box', price: '₹399/box', icon: 'fa-child', desc: "Specially crafted for growing children — packed with calcium-rich foods, essential vitamins, and tasty nutritious snacks they'll actually love." };
+      else if (age === '18-25' || budget === 'low') rec = { name: 'Student Box', price: '₹299/box', icon: 'fa-graduation-cap', desc: 'Budget-friendly brain fuel — quick, nutritious meals designed for busy students who need energy, focus, and convenience without the high cost.' };
+      else if (age === '46+') rec = { name: 'Senior Citizen Box', price: '₹449/box', icon: 'fa-user-shield', desc: 'Gentle on the stomach, powerful in nutrition — featuring low-sodium options, heart-healthy grains, and immunity-boosting superfoods for active aging.' };
+      document.getElementById('result-box-name').textContent = rec.name; document.getElementById('result-box-price').textContent = rec.price; document.getElementById('result-box-desc').textContent = rec.desc; window.quizResult = rec
+    }
+    function addResultToCart() { const r = window.quizResult; addToCart(r.name, parseInt(r.price.replace(/[^0-9]/g, '')), r.icon) }
+    function resetQuiz() { Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]); document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected')); document.getElementById('quiz-result').classList.remove('active'); document.getElementById('family-size-slider').value = 3; document.getElementById('family-size-display').textContent = '3';['quiz-next-1', 'quiz-next-3', 'quiz-next-4', 'quiz-next-5'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = true }); nextStep(1) }
+
+    /* ═══════ DONATION ═══════ */
+    function selectDonation(el, amount) {
+      document.querySelectorAll('.donate-amount').forEach(d => d.classList.remove('selected')); el.classList.add('selected'); document.getElementById('donate-custom-input').value = '';
+      const note = document.querySelector('.donate-impact-note');
+      if (amount <= 299) note.innerHTML = '<i class="fas fa-info-circle"></i> Your ₹299 donation provides a student with healthy meals for a week.';
+      else if (amount <= 499) note.innerHTML = '<i class="fas fa-info-circle"></i> Your ₹499 donation provides a family of 4 with nutritious meals for 3 days.';
+      else if (amount <= 999) note.innerHTML = '<i class="fas fa-info-circle"></i> Your ₹999 donation feeds 2 families for 3 days each — double the impact!';
+      else note.innerHTML = '<i class="fas fa-info-circle"></i> Your generous donation of ₹' + amount.toLocaleString() + ' will nourish multiple families. Thank you!'
+    }
+
+    /* ═══════ FAQ ═══════ */
+    function toggleFaq(btn) {
+      const item = btn.parentElement; const answer = item.querySelector('.faq-answer'); const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(f => { f.classList.remove('open'); f.querySelector('.faq-answer').style.maxHeight = '0' });
+      if (!isOpen) { item.classList.add('open'); answer.style.maxHeight = answer.scrollHeight + 'px' }
+    }
+
+    /* ═══════ LANGUAGE SWITCHER ═══════ */
+    document.getElementById('lang-select').addEventListener('change', function () { const langs = { en: 'English', hi: 'Hindi (हिंदी)', ta: 'Tamil (தமிழ்)', te: 'Telugu (తెలుగు)', mr: 'Marathi (मराठी)' }; showToast('🌐 Language switched to ' + (langs[this.value] || this.value) + '. Translation coming soon!') });
+
+    /* ═══════ INIT ═══════ */
+    updateSlider(document.getElementById('family-size-slider'));
+  </script>
+</body>
+
+</html>
