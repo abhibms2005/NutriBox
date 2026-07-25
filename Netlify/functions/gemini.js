@@ -37,9 +37,9 @@ exports.handler = async function (event) {
       };
     }
 
-    // Try supported models in order
+   // Try supported models in order
     const modelChain = [
-      "gemini-2.5-flash"
+        "gemini-3-flash-preview"
     ];
 
     let lastError = "unknown";
