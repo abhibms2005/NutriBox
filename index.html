@@ -5735,7 +5735,6 @@
      THREE.JS (CDN) + ALL JAVASCRIPT
      ═══════════════════════════════════════════════════════════ -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="config.js"></script>
   <script>
     document.body.classList.add('page-opening');
 
@@ -6235,30 +6234,70 @@
     }
 
     async function fetchAIAnswer(userQuestion) {
-      const apiKey = (window.NUTRIBOX_CONFIG?.GEMINI_API_KEY || '').trim();
-      if (!apiKey) {
-        return { text: '', model: '', error: 'missing-key', detail: '' };
+  const payload = {
+    systemInstruction: {
+      parts: [{ text: generalAiSystemInstruction }]
+    },
+    contents: [
+      {
+        role: 'user',
+        parts: [{ text: userQuestion }]
       }
+    ],
+    generationConfig: {
+      maxOutputTokens: 700
+    }
+  };
 
-      if (apiKey.length < 20 || /\s/.test(apiKey)) {
-        return { text: '', model: '', error: 'invalid-key', detail: 'Replace GEMINI_API_KEY in config.js with the full Google AI Studio key, without spaces.' };
-      }
+  try {
+    const response = await fetch('/.netlify/functions/gemini', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        payload: payload
+      })
+    });
 
-      const payload = {
-        systemInstruction: {
-          parts: [{ text: generalAiSystemInstruction }]
-        },
-        contents: [
-          {
-            role: 'user',
-            parts: [{ text: userQuestion }]
-          }
-        ],
-        generationConfig: {
-          maxOutputTokens: 700
-        }
+    let data;
+
+    try {
+      data = await response.json();
+    } catch (_) {
+      return {
+        text: '',
+        model: '',
+        error: 'server-error',
+        detail: 'AI service returned an invalid response.'
       };
+    }
 
+    if (!response.ok) {
+      return {
+        text: '',
+        model: '',
+        error: data.error || `http-${response.status}`,
+        detail: data.detail || 'Unable to connect to the AI service.'
+      };
+    }
+
+    return {
+      text: data.text || '',
+      model: data.model || '',
+      error: data.error || '',
+      detail: data.detail || ''
+    };
+
+  } catch (error) {
+    return {
+      text: '',
+      model: '',
+      error: 'network-error',
+      detail: error?.message || 'Unable to reach the AI service.'
+    };
+  }
+}
       // Model failover keeps live AI responses available even if one model is unavailable.
       const configuredModelChain = window.NUTRIBOX_CONFIG?.GEMINI_MODEL_CHAIN;
       const modelChain = Array.isArray(configuredModelChain) && configuredModelChain.length
@@ -6393,7 +6432,7 @@
       } else {
         if (aiResult.error === 'missing-key') {
           answer = buildOfflineReply(question, aiResult.error, aiResult.detail);
-          setVoiceWarning('Gemini key missing. Update GEMINI_API_KEY in config.js to enable live AI voice answers.');
+          setVoiceWarning('AI service is temporarily unavailable. Please try again.');
         } else if (aiResult.error === 'invalid-key') {
           answer = buildOfflineReply(question, aiResult.error, aiResult.detail);
           setVoiceWarning(`Gemini key format issue: ${aiResult.detail}`);
